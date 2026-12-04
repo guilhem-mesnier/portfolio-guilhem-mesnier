@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
-<title>Les barres de navigation, Guilhem Mesnier</title>
-<link rel="stylesheet" href="data/v17/polices.css?v=202611121700">
+<title>Les barres de navigation · Portfolio de Guilhem Mesnier</title>
+<link rel="stylesheet" href="data/v18/polices.css?v=202611121700">
 <style>
 :root{--fond:#0b0f2a;--texte:#f4f5fb;--doux:rgba(244,245,251,.68)}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -136,9 +136,132 @@ nav.sommaire a{padding:9px 16px;border-radius:999px;background:rgba(255,255,255,
 <body><main>
 <header class="tete"><img src="img/logo/papillons/A.webp" alt="Logo gg de Guilhem Mesnier">
 <h1>Les barres de navigation</h1>
-<p class="chapeau">La barre en haut du portfolio a changé à chaque version. Voici, côte à côte, toutes les barres réellement mises en ligne, de la version 1 à la plus récente, sur ordinateur et sur téléphone. Puis douze nouvelles barres, vivantes : on peut passer la souris dessus, cliquer, faire défiler.</p>
+<p class="chapeau">La barre en haut du portfolio a changé à chaque version. Voici, côte à côte, toutes les barres réellement mises en ligne, de la version 1 à la plus récente, sur ordinateur et sur téléphone. D'abord dix-huit barres où le rond du papillon est fondu dans la barre, puis douze autres barres, vivantes : on peut passer la souris dessus, cliquer, faire défiler.</p>
 <a class="retour" href="index.html">← Toutes les versions du portfolio</a>
-<nav class="sommaire"><a href="#nouvelles">Les nouvelles barres</a><a href="#versions">Les barres des versions</a><a href="#v1">Les sept styles de la version 1</a></nav></header>
+<nav class="sommaire"><a href="#fondues">Le rond fondu dans la barre (version 18)</a><a href="#nouvelles">Les nouvelles barres</a><a href="#versions">Les barres des versions</a><a href="#v1">Les sept styles de la version 1</a></nav></header>
+
+<section id="fondues"><h2>🫧 Les barres de la version 18 : le rond fondu dans la barre</h2>
+<p class="intro">Ici, le papillon n'est plus posé dans un rond <i>au-dessus</i> de la barre : le rond fait partie de la barre elle-même. Le bord de la barre s'arrondit, se gonfle et enveloppe le papillon d'un seul trait, comme une goutte qui se forme. Chaque barre essaie une forme, un contour, un verre et une famille de pictogrammes différents. Elles sont vivantes : on peut passer la souris, cliquer et changer la taille de l'écran.</p>
+<div class="fb-choix"><span>Voir sur</span><button class="on" data-l="0">Ordinateur</button><button data-l="430">Téléphone</button></div>
+<div id="fb-liste"></div>
+</section>
+<style>
+.fb-choix{display:flex;gap:8px;align-items:center;margin:6px 0 18px;color:var(--doux);font-size:14px}
+.fb-choix button{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:7px 15px;font:600 13px inherit;cursor:pointer}
+.fb-choix button.on{background:#f4f5fb;color:#0c1030}
+.fb-scene{position:relative;border-radius:22px;overflow:hidden;margin:16px 0 0;padding:34px 18px;background:#111 center/cover no-repeat;border:1px solid rgba(255,255,255,.1)}
+.fb-scene::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 60%)}
+.fb{position:relative;margin:0 auto;width:100%;max-width:var(--max,1040px);transition:max-width .4s}
+.fb .coupe,.fb .fond,.fb svg.trait{position:absolute;left:0;top:0;width:100%;height:100%}
+.fb .fond{-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);background:var(--fill,rgba(14,18,48,.55))}
+.fb svg.trait{overflow:visible;pointer-events:none}
+.fb .grp{position:absolute;display:flex;align-items:center;gap:2px}
+.fb .grp a{display:flex;align-items:center;gap:7px;padding:9px 10px;border-radius:999px;color:var(--txt,#fff);text-decoration:none;font:500 14px/1 Figtree,system-ui,sans-serif;white-space:nowrap;position:relative;transition:background .25s,transform .2s,color .25s}
+.fb .grp a svg{width:20px;height:20px;flex:none}
+.fb .grp a:hover{transform:translateY(-1px)}
+.fb .grp a.on{background:var(--on,rgba(255,255,255,.16))}
+.fb.ind-point .grp a.on{background:none}.fb.ind-point .grp a.on::after{content:"";position:absolute;left:50%;bottom:1px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--acc,#f2d28a)}
+.fb.ind-trait .grp a.on{background:none}.fb.ind-trait .grp a.on::after{content:"";position:absolute;left:22%;right:22%;bottom:0;height:2px;border-radius:2px;background:var(--acc,#f2d28a)}
+.fb.ind-lueur .grp a.on{background:none;color:var(--acc,#7ff3ff);text-shadow:0 0 12px var(--acc,#7ff3ff)}
+.fb .logo{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);border-radius:50%;cursor:pointer}
+.fb .logo img{width:100%;height:100%;object-fit:contain;transition:transform .7s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.fb .logo:hover img{transform:rotateY(180deg)}
+.fb .rd{padding:9px!important}
+.fb.serre .grp a{padding:9px 7px;gap:6px;font-size:13.5px}.fb.serre .grp{gap:0}
+.fb.etroit .grp a span{display:none}.fb.etroit .grp a{padding:9px}
+.fb.etroit .grp a.plus{display:none}
+.fb-leg{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:0 0 22px 22px;margin:-22px 0 18px;padding:30px 18px 16px;font-size:14.5px;color:var(--doux,#c9cdea);line-height:1.55}
+.fb-leg b{display:block;color:#fff;margin-bottom:4px}
+/* textes sombres pour les verres clairs */
+.fb.clair{--txt:#14183a;--on:rgba(20,24,58,.1)}
+</style>
+<script>
+(()=>{
+const IC={
+ fin:{a:'<path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9v10.5h13V9"/><path d="M10 19.5v-5h4v5"/>',t:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9.2 5 2.8-5 2.8z"/>',c:'<rect x="4" y="8" width="16" height="12" rx="2.5"/><path d="M6.5 5h11M9 2.5h6"/>',u:'<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M18.5 16.5v4M16.5 18.5h4"/>',p:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.2-3.8 4.1-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/>',m:'<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5z"/>',r:'<circle cx="10.8" cy="10.8" r="6.3"/><path d="m20 20-4.6-4.6"/>'},
+ plein:{a:'<path d="M11.2 3.3a1.3 1.3 0 0 1 1.6 0l8 6.3c.5.4.2 1.2-.4 1.2H19v8.7a1.5 1.5 0 0 1-1.5 1.5H14.5v-5.5h-5V21H6.5A1.5 1.5 0 0 1 5 19.5v-8.7H3.6c-.6 0-.9-.8-.4-1.2z"/>',t:'<path d="M5.5 4.5h13a2.5 2.5 0 0 1 2.5 2.5v10a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17V7a2.5 2.5 0 0 1 2.5-2.5zm4.6 4.2v6.6l5.6-3.3z"/>',c:'<rect x="3.5" y="8" width="17" height="12.5" rx="2.6"/><rect x="6" y="5" width="12" height="1.8" rx=".9" opacity=".7"/><rect x="8.5" y="2.3" width="7" height="1.6" rx=".8" opacity=".45"/>',u:'<path d="M11 2.8c.6 4.4 2.4 6.2 6.8 6.8-4.4.6-6.2 2.4-6.8 6.8-.6-4.4-2.4-6.2-6.8-6.8 4.4-.6 6.2-2.4 6.8-6.8zM18.5 14.5c.3 2 1.1 2.8 3.1 3.1-2 .3-2.8 1.1-3.1 3.1-.3-2-1.1-2.8-3.1-3.1 2-.3 2.8-1.1 3.1-3.1z"/>',p:'<circle cx="12" cy="8.3" r="4.3"/><path d="M3.8 20.2c1-4.3 4.2-6.6 8.2-6.6s7.2 2.3 8.2 6.6c.1.5-.3.8-.8.8H4.6c-.5 0-.9-.3-.8-.8z"/>',m:'<path d="M12 3.5c4.9 0 8.8 3.3 8.8 7.4s-3.9 7.4-8.8 7.4c-1 0-1.9-.1-2.8-.4l-4.6 2.3 1.2-3.9C4.2 15 3.2 13 3.2 10.9c0-4.1 3.9-7.4 8.8-7.4z"/>',r:'<path d="M10.8 3.5a7.3 7.3 0 0 1 5.9 11.6l3.9 3.9a1.2 1.2 0 0 1-1.7 1.7l-3.9-3.9A7.3 7.3 0 1 1 10.8 3.5zm0 2.3a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/>'}
+};
+IC.gras=IC.fin;IC.duo=IC.fin;IC.couleur=IC.plein;
+const COUL={a:"#ffb86b",t:"#ff6b9a",c:"#8fd3ff",u:"#f2d28a",p:"#9df0c0",m:"#c7a6ff",r:"#ffffff"};
+function svgIc(k,jeu){const f=jeu==="plein"||jeu==="couleur";const w=jeu==="gras"?2.2:1.5;
+ const st=f?`fill="${jeu==="couleur"?COUL[k]:"currentColor"}"`:`fill="${jeu==="duo"?"currentColor":"none"}" fill-opacity="${jeu==="duo"?.22:1}" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
+ return `<svg viewBox="0 0 24 24" ${st}>${IC[jeu][k]}</svg>`}
+const LIENS=[["a","Accueil"],["t","Mes réalisations"],["c","Collections"],["u","Mon univers"],["p","À propos"],["m","Contact"]];
+/* Le chemin de la barre : un rectangle arrondi dont le bord se gonfle (ou se creuse) autour du papillon, d'un seul trait lisse. */
+function chemin(W,H,y0,bosses,ray){
+ const y1=y0+H,r=Math.min(ray,H/2),haut=[],bas=[];
+ bosses.slice().sort((a,b)=>a.x-b.x).forEach(b=>{const w=b.R*1.8,c=b.R*1.04,k=b.pointu;
+  if(b.h){const yp=y0-b.h;haut.push(k?`L${b.x-w},${y0} C${b.x-w*.55},${y0} ${b.x-b.R*.5},${yp} ${b.x},${yp} C${b.x+b.R*.5},${yp} ${b.x+w*.55},${y0} ${b.x+w},${y0}`:`L${b.x-w},${y0} C${b.x-w*.45},${y0} ${b.x-c},${yp} ${b.x},${yp} C${b.x+c},${yp} ${b.x+w*.45},${y0} ${b.x+w},${y0}`)}
+  if(b.b){const yp=y1+b.b;bas.unshift(k?`L${b.x+w},${y1} C${b.x+w*.55},${y1} ${b.x+b.R*.5},${yp} ${b.x},${yp} C${b.x-b.R*.5},${yp} ${b.x-w*.55},${y1} ${b.x-w},${y1}`:`L${b.x+w},${y1} C${b.x+w*.45},${y1} ${b.x+c},${yp} ${b.x},${yp} C${b.x-c},${yp} ${b.x-w*.45},${y1} ${b.x-w},${y1}`)}});
+ return `M${r},${y0} ${haut.join(" ")} L${W-r},${y0} A${r},${r} 0 0 1 ${W},${y0+r} L${W},${y1-r} A${r},${r} 0 0 1 ${W-r},${y1} ${bas.join(" ")} L${r},${y1} A${r},${r} 0 0 1 0,${y1-r} L0,${y0+r} A${r},${r} 0 0 1 ${r},${y0} Z`}
+const PAP="img/logo/papillons/";
+/* Les barres : forme, verre, contour, pictogrammes, indicateur, fond de démonstration */
+const BARRES=[
+ {t:"La goutte de verre",f:{H:58,haut:22,bas:22,R:40},s:"verre",jeu:"fin",ind:"",sc:"kithara",logo:"A",l:"Le bord du haut et celui du bas se gonflent tous les deux autour du papillon : la barre devient une lentille au centre. Verre sombre, contour blanc très fin, pictogrammes en trait fin d'Apple."},
+ {t:"Le dôme doré",f:{H:58,haut:26,R:42},s:"or",jeu:"fin",ind:"point",sc:"etrange-festival",logo:"g-or",l:"Seul le haut se gonfle, comme un dôme. Le contour est un dégradé d'or, l'onglet actif est marqué d'un petit point doré sous le mot."},
+ {t:"Le médaillon suspendu",f:{H:56,bas:30,R:40},s:"sarcelle",jeu:"plein",ind:"",sc:"zefil",logo:"b-bleu-or",l:"Le bas se gonfle et le papillon pend sous la barre comme un médaillon. Verre teinté sarcelle, liseré d'or, pictogrammes pleins."},
+ {t:"La perle sur un fil",f:{H:40,haut:20,bas:20,R:34},s:"noir",jeu:"fin",ind:"trait",sc:"galeries-lafayette",logo:"A",l:"Une barre très fine (quarante pixels) qui grossit d'un coup autour du papillon, comme une perle enfilée. Noir mat, aucun contour, un trait doré sous l'onglet actif."},
+ {t:"Le néon",f:{H:58,haut:20,bas:20,R:38},s:"neon",jeu:"fin",ind:"lueur",sc:"baraka-jeux",logo:"u-turquoise",l:"Le contour est un tube de néon cyan qui brille, l'onglet actif s'allume de la même lumière. Pour un univers plus nocturne."},
+ {t:"L'arc-en-ciel",f:{H:58,haut:24,bas:24,R:40},s:"arc",jeu:"duo",ind:"",sc:"electric-jazzy-album",logo:"b-arc-en-ciel",l:"Le contour fait tout le tour en dégradé arc-en-ciel, comme les papillons irisés de la planche. Pictogrammes en deux tons : trait plein et fond léger."},
+ {t:"Le verre clair d'Apple",f:{H:60,haut:20,bas:20,R:40},s:"clair",jeu:"fin",ind:"",sc:"livret-accueil",logo:"A",l:"Un verre blanc et lumineux, texte presque noir. C'est la barre la plus proche des menus de macOS, avec le papillon pris dans la même matière."},
+ {t:"Pop, encre et ombre pleine",f:{H:58,haut:22,R:40},s:"pop",jeu:"gras",ind:"",sc:"a-ton-rythme-affiches-vif",logo:"A",l:"Un fond crème, un contour d'encre épais et une ombre pleine décalée, comme un autocollant. Pictogrammes en trait gras."},
+ {t:"La pointe",f:{H:58,haut:24,bas:24,R:40,pointu:true},s:"chrome",jeu:"fin",ind:"",sc:"skye-events",logo:"u-chrome",l:"La bosse se termine en ogive au lieu d'être ronde : un losange adouci autour du papillon. Contour chromé, argent et nacre."},
+ {t:"Le carré doux",f:{H:58,haut:22,bas:22,R:40},s:"verre",ray:18,jeu:"plein",ind:"",sc:"odette-du-puigaudeau",logo:"A",l:"Les bouts de la barre sont des coins arrondis et non plus des demi-cercles. Plus architectural, plus proche d'une fenêtre."},
+ {t:"La goutte à gauche",f:{H:58,haut:20,bas:20,R:38,x:"g"},s:"or",jeu:"fin",ind:"pastille",sc:"boz",logo:"g-or",l:"Le papillon quitte le centre et se loge dans une goutte au bout gauche de la barre, à la place d'un logo classique. Tous les liens suivent à sa droite."},
+ {t:"Deux gouttes : le papillon et la loupe",f:{H:56,haut:18,bas:18,R:38,loupe:true},s:"verre",jeu:"fin",ind:"",sc:"kithara",logo:"A",l:"Une deuxième petite goutte se forme au bout droit pour la recherche. Les deux ronds sont nés de la même barre."},
+ {t:"L'aurore",f:{H:58,haut:22,bas:22,R:40},s:"aurore",jeu:"fin",ind:"",sc:"etrange-festival",logo:"u-pastel",l:"Le verre est teinté d'une aurore violette, rose et orangée, comme le ciel de l'accueil. Contour blanc léger."},
+ {t:"Le pointillé",f:{H:58,haut:22,bas:22,R:40},s:"pointille",jeu:"fin",ind:"trait",sc:"zefil",logo:"A",l:"Un contour en pointillés ronds, comme la ligne de la fiche d'identité des travaux. Discret et dessiné à la main."},
+ {t:"Double contour",f:{H:58,haut:24,bas:24,R:40},s:"double",jeu:"fin",ind:"",sc:"galeries-lafayette",logo:"b-bleu-or",l:"Deux traits parallèles suivent la forme : un or à l'extérieur, un blanc à l'intérieur. Un écrin de bijou."},
+ {t:"La nuit étoilée",f:{H:58,haut:22,bas:22,R:40},s:"etoiles",jeu:"plein",ind:"point",sc:"baraka-jeux",logo:"A",l:"Le fond de la barre est un petit ciel bleu nuit semé d'étoiles, comme le fond du portfolio."},
+ {t:"Couleurs par rubrique",f:{H:58,haut:22,bas:22,R:40},s:"noir",jeu:"couleur",ind:"",sc:"electric-jazzy-album",logo:"b-ciel-or",l:"Chaque pictogramme a sa couleur : orange pour l'accueil, rose pour les réalisations, bleu pour les collections, or pour l'univers. Une barre plus joyeuse."},
+ {t:"Pictogrammes seuls",f:{H:60,haut:24,bas:24,R:42},s:"sarcelle",jeu:"plein",ind:"point",sc:"skye-events",logo:"g-or",seuls:true,l:"Aucun mot, seulement les pictogrammes de chaque côté du papillon. C'est aussi la forme que prennent toutes les barres sur téléphone."}
+];
+const STYLES={
+ verre:{fill:"rgba(14,18,48,.5)",trait:[["rgba(255,255,255,.42)",1]]},
+ or:{fill:"rgba(12,14,40,.62)",trait:[["url(#g-or)",1.6]],acc:"#f2d28a"},
+ sarcelle:{fill:"linear-gradient(90deg,rgba(10,70,80,.62),rgba(14,30,70,.62))",trait:[["url(#g-or)",1.4]]},
+ noir:{fill:"rgba(6,6,10,.78)",trait:[]},
+ neon:{fill:"rgba(4,10,24,.6)",trait:[["#7ff3ff",1.6]],glow:"#25d8f5",acc:"#7ff3ff"},
+ arc:{fill:"rgba(12,14,40,.55)",trait:[["url(#g-arc)",2]]},
+ clair:{fill:"rgba(255,255,255,.62)",trait:[["rgba(255,255,255,.95)",1]],clair:1},
+ pop:{fill:"#fff6e6",trait:[["#2a0b3d",2.6]],ombre:"#2a0b3d",clair:1},
+ chrome:{fill:"linear-gradient(180deg,rgba(40,44,70,.7),rgba(10,12,30,.7))",trait:[["url(#g-chrome)",1.8]]},
+ aurore:{fill:"linear-gradient(90deg,rgba(120,40,190,.5),rgba(230,70,140,.45),rgba(255,150,80,.45))",trait:[["rgba(255,255,255,.5)",1]]},
+ pointille:{fill:"rgba(14,18,48,.5)",trait:[["rgba(255,255,255,.75)",1.6,"0.1 6"]]},
+ double:{fill:"rgba(12,14,40,.6)",trait:[["url(#g-or)",1.6],["rgba(255,255,255,.55)",.8,"",4]]},
+ etoiles:{fill:"radial-gradient(1px 1px at 12% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 33% 70%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 58% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 77% 64%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 90% 35%,#fff 50%,transparent 51%),linear-gradient(180deg,rgba(14,22,70,.82),rgba(8,10,36,.82))",trait:[["rgba(255,255,255,.3)",1]]}
+};
+const DEFS=`<defs><linearGradient id="g-or" x1="0" x2="1"><stop offset="0" stop-color="#a87b2c"/><stop offset=".5" stop-color="#ffe6a3"/><stop offset="1" stop-color="#a87b2c"/></linearGradient><linearGradient id="g-arc" x1="0" x2="1"><stop offset="0" stop-color="#ff6b6b"/><stop offset=".2" stop-color="#ffb86b"/><stop offset=".4" stop-color="#ffe66b"/><stop offset=".6" stop-color="#6bffb0"/><stop offset=".8" stop-color="#6bc4ff"/><stop offset="1" stop-color="#c76bff"/></linearGradient><linearGradient id="g-chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#9aa3b8"/><stop offset=".55" stop-color="#e8ecf5"/><stop offset="1" stop-color="#6d7489"/></linearGradient></defs>`;
+const L=document.getElementById("fb-liste");
+L.innerHTML=`<svg width="0" height="0" style="position:absolute">${DEFS}</svg>`+BARRES.map((b,i)=>`<div class="fb-scene" style="background-image:url(img/scenes/${b.sc}.webp)"><div class="fb ${STYLES[b.s].clair?"clair":""} ${b.ind?"ind-"+b.ind:""}" data-i="${i}"><div class="coupe"><div class="fond"></div></div><svg class="trait"></svg><div class="grp g"></div><a class="logo" href="#" aria-label="Accueil"><img src="${PAP}${b.logo}.webp" alt=""></a><div class="grp d"></div></div></div><div class="fb-leg"><b>Barre ${i+1} : ${b.t}</b>${b.l}</div>`).join("");
+function lien([k,t],jeu,on,plus){return `<a href="#"${on?' class="on"':""}${plus?' class="plus"':""}>${svgIc(k,jeu)}<span>${t}</span></a>`}
+function dessiner(el){
+ const b=BARRES[+el.dataset.i],st=STYLES[b.s],f=b.f,W=el.clientWidth,et=W<720||b.seuls||(b.f.loupe&&W<1010);el.classList.toggle("etroit",et);el.classList.toggle("serre",!!b.f.loupe);
+ const H=f.H,R=f.R*(W<520?.85:1),haut=f.haut||0,bas=f.bas||0,y0=haut+6,T=H+haut+bas+12;el.style.height=T+"px";
+ const rb=(b.ray??H/2),x=f.x==="g"?rb+R*1.8+6:W/2;const bosses=[{x,R,h:haut,b:bas,pointu:f.pointu}];
+ const Rl=R*.62,wl=Rl*1.8;if(f.loupe)bosses.push({x:W-rb-wl-6,R:Rl,h:haut*.55,b:bas*.55});
+ const d=chemin(W,H,y0,bosses,b.ray??H/2);
+ const fo=el.querySelector(".fond"),cp=el.querySelector(".coupe");const mk=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${W}' height='${T}' viewBox='0 0 ${W} ${T}'><path d='${d}'/></svg>`)}")`;fo.style.webkitMaskImage=fo.style.maskImage=mk;fo.style.webkitMaskSize=fo.style.maskSize="100% 100%";fo.style.webkitMaskRepeat=fo.style.maskRepeat="no-repeat";fo.style.background=st.fill;
+ const sv=el.querySelector("svg.trait");sv.setAttribute("viewBox",`0 0 ${W} ${T}`);
+ sv.innerHTML=(st.ombre?`<path d="${d}" fill="${st.ombre}" transform="translate(4 5)" style="mix-blend-mode:normal"/><path d="${d}" fill="${st.fill}"/>`:"")+st.trait.map(([c,w,da,ins])=>`<path d="${ins?chemin(W-ins*2,H-ins*2,y0+ins,bosses.map(q=>({...q,x:q.x-ins,R:q.R-ins*.6})),(b.ray??H/2)-ins):d}" ${ins?`transform="translate(${ins} 0)"`:""} fill="none" stroke="${c}" stroke-width="${w}" ${da?`stroke-dasharray="${da}" stroke-linecap="round"`:""} ${st.glow?`style="filter:drop-shadow(0 0 4px ${st.glow}) drop-shadow(0 0 10px ${st.glow})"`:""}/>`).join("");
+ if(st.ombre)fo.style.background="transparent";
+ if(st.acc)el.style.setProperty("--acc",st.acc);
+ const lo=el.querySelector(".logo"),taille=Math.min(R*1.7,H+haut+bas-6);lo.style.width=lo.style.height=taille+"px";lo.style.left=x+"px";lo.style.top=(y0+H/2+(bas-haut)/2)+"px";
+ const g=el.querySelector(".grp.g"),dr=el.querySelector(".grp.d"),jeu=b.jeu,marge=R*1.85;
+ const tous=LIENS.map((l,i)=>lien(l,jeu,i===1&&!0?false:i===0,i===4&&W<720));
+ const loupe=`<a href="#" class="rd" aria-label="Recherche">${svgIc("r",jeu==="couleur"?"plein":jeu)}</a>`;
+ [g,dr].forEach(z=>{z.style.top=y0+"px";z.style.height=H+"px"});
+ if(f.x==="g"){g.style.display="none";dr.style.left=(x+marge)+"px";dr.style.right="14px";dr.style.justifyContent="space-between";dr.innerHTML=tous.join("")+loupe}
+ else{g.style.left="14px";g.style.right=(W-x+marge)+"px";g.style.justifyContent="space-evenly";dr.style.left=(x+marge)+"px";dr.style.right=(f.loupe?rb+wl*2+14:14)+"px";dr.style.justifyContent="space-evenly";g.innerHTML=tous.slice(0,3).join("");dr.innerHTML=tous.slice(3).join("")+(f.loupe?"":loupe);
+  if(f.loupe){let q=el.querySelector(".fb-loupe");if(!q){q=document.createElement("a");q.className="fb-loupe";q.href="#";el.appendChild(q)}q.innerHTML=svgIc("r",jeu);q.style.cssText=`position:absolute;left:${bosses[1].x}px;top:${y0+H/2}px;transform:translate(-50%,-50%);color:var(--txt,#fff);display:grid;place-items:center;width:${R}px;height:${R}px`;q.firstChild.style.cssText="width:22px;height:22px"}}
+ el.querySelectorAll(".grp a").forEach(a=>a.onclick=e=>{e.preventDefault();el.querySelectorAll(".grp a").forEach(z=>z.classList.remove("on"));a.classList.add("on")});
+ el.querySelector(".logo").onclick=e=>e.preventDefault();
+}
+const tout=()=>document.querySelectorAll(".fb").forEach(dessiner);
+const vu=new WeakMap(),ro=new ResizeObserver(es=>es.forEach(e=>{const w=Math.round(e.contentRect.width);if(vu.get(e.target)!==w){vu.set(e.target,w);dessiner(e.target)}}));document.querySelectorAll(".fb").forEach(f=>ro.observe(f));tout();
+document.querySelectorAll(".fb-choix button").forEach(bt=>bt.onclick=()=>{document.querySelectorAll(".fb-choix button").forEach(x=>x.classList.toggle("on",x===bt));document.querySelectorAll(".fb").forEach(f=>f.style.setProperty("--max",+bt.dataset.l?bt.dataset.l+"px":"1040px"));setTimeout(tout,450);setTimeout(tout,60)});
+})();
+</script>
 
 <section id="nouvelles"><h2>✨ Les nouvelles barres</h2>
 <p class="intro">En tête, la barre de la version 17 et ses variantes. Les suivantes reprennent chacune une demande faite pendant la fabrication du portfolio : le rectangle arrondi de Disney+, le verre lisible d'Apple, le papillon au centre, la capsule du bas comme Instagram ou WhatsApp, la barre qui disparaît quand on descend.</p>
@@ -229,7 +352,7 @@ nav.sommaire a{padding:9px 16px;border-radius:999px;background:rgba(255,255,255,
 <div class="v1g" id="v1g"></div></section>
 </main>
 <script>
-const V=[[14,"Écrins, lecteur plein écran et toutes les tailles d'écran"],[13,"Logos plus grands, couleurs vives, carrousel recalé"],[12,"Infography séparé, plus de diapositives, référencement"],[11,"Deux mondes, À propos et Contact refaits"],[10,"Mobile en affiches et verre liquide"],[9,"Barre de la V6 et fonds pleine page"],[8,"Barre, collections et parcours"],[7,"Un seul lecteur de diaporamas"],[6,"Fonds en images et pages sans trous"],[5,"Papillons et ciel étoilé"],[4,"Pages habillées et playlists"],[3,"Accueil façon Disney+"],[2,"Page unique"],[1,"Six directions artistiques"]];
+const V=[[18,"Le rond du partage, les cartes de chapitres égales, « Fait avec » au-dessus"],[17,"Barre refaite et Mon univers en tuiles"],[16,"Trois mondes, fiche d'identité, ailes de papillon"],[15,"Sites web, collection création web et page des barres"],[14,"Écrins, lecteur plein écran et toutes les tailles d'écran"],[13,"Logos plus grands, couleurs vives, carrousel recalé"],[12,"Infography séparé, plus de diapositives, référencement"],[11,"Deux mondes, À propos et Contact refaits"],[10,"Mobile en affiches et verre liquide"],[9,"Barre de la V6 et fonds pleine page"],[8,"Barre, collections et parcours"],[7,"Un seul lecteur de diaporamas"],[6,"Fonds en images et pages sans trous"],[5,"Papillons et ciel étoilé"],[4,"Pages habillées et playlists"],[3,"Accueil façon Disney+"],[2,"Page unique"],[1,"Six directions artistiques"]];
 document.getElementById("liste").innerHTML=V.map(([n,t])=>`<article class="version"><h3>Version ${n}</h3><p>${t}</p><figure><img class="cap" src="img/barres/v${n}-o.webp" alt="Barre de la version ${n} sur ordinateur" loading="lazy"><figcaption>Sur ordinateur</figcaption></figure><div class="tel"><figure><img class="cap" src="img/barres/v${n}-th.webp" alt="Barre du haut, version ${n}, téléphone" loading="lazy"><figcaption>Sur téléphone, en haut</figcaption></figure><figure><img class="cap" src="img/barres/v${n}-tb.webp" alt="Barre du bas, version ${n}, téléphone" loading="lazy"><figcaption>Sur téléphone, en bas</figcaption></figure></div></article>`).join("");
 const S=[["accueil","Accueil"],["disney","Disney+"],["cinema","Cinéma"],["editorial","Éditorial"],["suisse","Suisse"],["bento","Bento"],["univers","Univers"]];
 document.getElementById("v1g").innerHTML=S.map(([k,t])=>`<article class="version"><h3>${t}</h3><figure><img class="cap" src="img/barres/v1-${k}-o.webp" alt="Barre ${t}" loading="lazy"><figcaption>Sur ordinateur</figcaption></figure><div class="tel"><figure><img class="cap" src="img/barres/v1-${k}-th.webp" alt="" loading="lazy"><figcaption>Téléphone, haut</figcaption></figure><figure><img class="cap" src="img/barres/v1-${k}-tb.webp" alt="" loading="lazy"><figcaption>Téléphone, bas</figcaption></figure></div></article>`).join("");
