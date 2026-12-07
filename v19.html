@@ -1614,8 +1614,8 @@ html.refraction #barre::before{-webkit-backdrop-filter:url(#refr-barre) saturate
 .ev-piliers h3{font:600 20px/1.2 Poppins,sans-serif;color:#fff;margin:16px 0 9px}
 .ev-piliers p{font-size:15px;line-height:1.5;color:#cfe2ee;margin:0}
 /* la fiche d'identité d'En Vrai */
-.page-travail[data-s="newsletter-en-vrai"] .fiche{max-width:1280px;margin-inline:auto}
-.page-travail[data-s="newsletter-en-vrai"] .fiche dl{border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:24px 28px;background:linear-gradient(120deg,rgba(255,255,255,.1),rgba(255,255,255,.03))}
+
+
 @media (max-width:1000px){.ev-piliers{grid-template-columns:repeat(2,minmax(0,1fr))}.ev-piliers article:last-child{grid-column:1/-1}}
 @media (max-width:820px){.ev-scene{grid-template-columns:minmax(0,1fr);justify-items:center;gap:26px}.ev-halo{left:50%;top:32%;width:90%;transform:translate(-50%,-50%)}.ev-tel{--ry:0deg;--rx:0deg;width:min(300px,78vw)}.ev-droite{width:100%;text-align:center}.ev-onglets{justify-content:center;margin-bottom:22px}.ev-onglets button{height:42px;padding:0 15px;font-size:14px}.ev-objet{min-height:0}}
 @media (max-width:520px){.ev-piliers{grid-template-columns:minmax(0,1fr)}}
@@ -2715,6 +2715,14 @@ function apparition(racine){
   guetteur?.disconnect();
   guetteur=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vu");guetteur.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px",threshold:.04});
   el.forEach(x=>{x.classList.add("apparait");guetteur.observe(x)});
+  filetApparition();
+}
+/* 7 décembre 2026 : filet de sécurité pour Safari. Il arrive que Safari ne prévienne jamais le guetteur pour un bloc
+   (la fiche d'identité restait invisible). Au défilement et toutes les secondes, tout bloc déjà à l'écran devient visible. */
+function filetApparition(){
+  const voir=()=>{const h=innerHeight;document.querySelectorAll(".apparait:not(.vu)").forEach(x=>{const r=x.getBoundingClientRect();if(r.top<h&&r.bottom>0)x.classList.add("vu")})};
+  if(!window.__filetApp){window.__filetApp=1;addEventListener("scroll",voir,{capture:true,passive:true});setInterval(voir,1000)}
+  setTimeout(voir,600);
 }
 function animerVues(racine){
   // la boule
@@ -2961,10 +2969,10 @@ function pageTravail(t){
       <div class="boutons"><a class="btn plein" href="#" data-aller="consigne">${I.lecture} Commencer</a>${bl.length>1?`<a class="btn verre" href="#" data-aller="tout">Voir tout le travail</a>`:""}</div></div>
     <div class="bas">Faire défiler</div></section>
   <section class="mission apparait" id="consigne">${brief(t,bl)}</section>
-  ${t.slug==="newsletter-en-vrai"?vitrineEnVrai():""}
   <section class="fiche apparait">
     <dl><div><dt>Cadre</dt><dd>${echap(t.niveau)}</dd></div><div><dt>Matière</dt><dd>${echap(t.matiere)}</dd></div><div><dt>Période</dt><dd>${echap(t.sem)}</dd></div>${t.types.length?`<div><dt>Format</dt><dd>${t.types.map(echap).join(", ")}</dd></div>`:""}</dl>
     ${competences.length||logs.length?`<div class="fiche-bas"><div class="comp">${competences.map(puce).join("")}</div>${logs.length?`<div class="logiciels"><small class="fait-avec">Fait avec</small>${logs.map(l=>`<a class="logiciel" href="#/logiciel/${l}" title="Tous les travaux faits avec ${echap(noms[l]||l)}"><img src="img/logiciels/${l}.webp" alt="" loading="lazy">${echap(noms[l]||l)}</a>`).join("")}</div>`:""}</div>`:""}</section>
+  ${t.slug==="newsletter-en-vrai"?vitrineEnVrai():""}
   <section class="regards apparait"><div><h3>Ce qui a été fait</h3><p>${echap(t.fait)}</p></div><div><h3>Le regard</h3><p>${echap(t.dev)}</p></div></section>
   <div class="blocs" id="blocs">${bl.map((x,i)=>`<section class="bloc apparait" id="etape-${i}">${x.html}</section>`).join("")}</div>
   ${bl.length>1?`<section class="tout apparait" id="tout"><h2>Voir tout le travail</h2><div class="cartes-etapes${bl.length<5?" peu":""}">${bl.map((x,i)=>`<a class="carte-etape" href="#" ${x.carte.gal?`data-gal="${x.carte.gal}" data-i="0"`:`data-aller="etape-${i}"`}>${x.carte.img?`<span class="ce-im"><img class="f" src="${x.carte.img}" alt="" loading="lazy"><img class="n" src="${x.carte.img}" alt="" loading="lazy"></span>`:""}<span class="ce-tx"><b>${echap(x.carte.t)}</b>${x.carte.compte?`<small>${x.carte.compte}</small>`:""}</span></a>`).join("")}</div></section>`:""}
