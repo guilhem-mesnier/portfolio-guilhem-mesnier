@@ -1,0 +1,16 @@
+/* Panneau de l'atelier bêta (commun à tous les sites, 10 décembre 2026). Fond sombre, texte blanc. */
+.beta-atelier{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:2147483000;width:min(330px,calc(100vw - 28px));max-height:calc(100vh - 28px);overflow:auto;
+  background:rgba(14,16,28,.94);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:20px;box-shadow:0 22px 60px -20px rgba(0,0,0,.7);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);font:13px/1.4 -apple-system,system-ui,sans-serif !important;text-align:left}
+.beta-atelier *{font-family:-apple-system,system-ui,sans-serif !important;box-sizing:border-box}
+.beta-atelier .ba-tete{all:unset;display:flex;justify-content:space-between;width:100%;padding:12px 16px;font-weight:800;font-size:14px;color:#fff;cursor:pointer}
+.beta-atelier.ferme .ba-corps{display:none}.beta-atelier.ferme .ba-tete span{transform:rotate(180deg)}
+.beta-atelier .ba-corps{padding:0 16px 16px}.beta-atelier .ba-intro{margin:0 0 6px;color:#fff;opacity:.8}
+.beta-atelier label{display:block;margin:12px 0 6px;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:#fff;opacity:.85}
+.beta-atelier label b{text-transform:none;letter-spacing:0;opacity:1}
+.beta-atelier .ba-choix{display:flex;flex-wrap:wrap;gap:5px}
+.beta-atelier button:not(.ba-tete){appearance:none;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:5px 10px;font-size:12px;cursor:pointer}
+.beta-atelier button:not(.ba-tete):hover{background:rgba(255,255,255,.18)}
+.beta-atelier button.on{background:#fff;color:#000;border-color:#fff}
+.beta-atelier input[type=range]{width:100%;accent-color:#fff}
+.beta-atelier .ba-zero{margin-top:14px;width:100%}
