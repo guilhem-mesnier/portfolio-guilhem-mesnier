@@ -4,7 +4,7 @@ const CONSIGNES={
 "livret-accueil":{a:"Welcoming every new staff member the same way",p:["A shared welcome for the département's seven care homes for the elderly","Five care homes and two independent-living residences","The same welcome for every new staff member, whatever their job"]},
 "memoire-metamorphoses":{a:"A research thesis in information and communication sciences",p:["Choosing a topic","Running a field survey","Writing the thesis","Supporting him"]},
 "kithara":{a:"Creating a brand and its digital content strategy from A to Z",p:["Site goals and type","Targets and personas","Editorial line and calendar","Multi-channel communication plan","SEO","Interface and acquisition"]},
-"zefil":{a:"Building a brand's identity and multimodal communication plan",p:["Brand story","Brand guidelines","Communication plan","Newsletter","Podcast","Social media"],n:"With attention to responsible content creation."},
+"zefil":{a:"Building a brand's identity and multimodal communication plan",p:["Brand story","Brand identity","Communication plan","Newsletter","Podcast","Social media"],n:"With attention to responsible content creation."},
 "a-ton-rythme":{a:"Running a real digital communication project for a university department",p:["Goals","Target","Competitor study","Designing the materials","Project logbook"]},
 "audit-juridique":{a:"Auditing real communication cases from a legal angle",p:["Personal data","Contests","Copyright","Advertising"]},
 "analyse-discours":{a:"Applying discourse analysis to online discourse",p:["A study report","An oral presentation, as a group","A link with the research thesis"]},

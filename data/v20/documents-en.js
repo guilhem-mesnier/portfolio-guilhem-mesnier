@@ -58,7 +58,7 @@ const TYPES={
  "memoire-metamorphoses":["Research","Thesis","Defence"],
  "kithara":["Brand creation","Slideshow","Video"],
  "zefil":["Brand creation","Brand book","Video","Podcast","Newsletter"],
- "a-ton-rythme":["Campaign","Brand guidelines","Posters","Logbook"],
+ "a-ton-rythme":["Campaign","Brand identity","Posters","Logbook"],
  "audit-juridique":["Audit"],
  "analyse-discours":["Analysis","Oral presentation"],
  "basilic":["Audit","Oral presentation"],

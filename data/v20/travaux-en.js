@@ -224,7 +224,7 @@ const TRAVAUX=[
 "Campaign",
 "Public health",
 "Poster",
-"Brand guidelines"
+"Brand identity"
 ],
 "couleurs": [
 "#2d2350",
