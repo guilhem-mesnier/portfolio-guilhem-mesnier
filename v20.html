@@ -2459,10 +2459,13 @@ html body .affiche:has(img[src$="logos/basilic.png"]) .img::after{content:"";pos
 html body .affiche:has(img[src$="logos/basilic.png"]) .img{position:absolute}
 html body .logo-bas img[src$="logos/basilic.png"]{filter:drop-shadow(0 2px 6px rgba(0,0,0,.65))!important}
 html body .ecrin .centre .meta .puce-groupe{font-weight:700;display:inline-flex!important;align-items:center}
-html body .ecrin .centre .credit-v20{max-width:640px;margin:14px auto 0;font-size:14px;line-height:1.5;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.6),0 0 26px rgba(0,0,0,.5)}
+html body .ecrin .centre .credit-v20{max-width:640px;margin:14px auto 0;font-size:14px;line-height:1.5;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.75),0 2px 8px rgba(0,0,0,.3)}
 html body .page-travail[data-s="zefil"] .ecrin .centre .credit-v20{color:#17126b;text-shadow:0 0 12px rgba(255,255,255,.8)}
-html body .page-travail:not([data-s="zefil"]):not([data-s="data-ga4"]) .ecrin .centre .sous,html body .page-travail:not([data-s="zefil"]):not([data-s="data-ga4"]) .ecrin .centre .nom-marque{text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.6),0 0 26px rgba(0,0,0,.5)}
-html body .page-travail:not([data-s="zefil"]):not([data-s="data-ga4"]):not([data-s="boz"]) .ecrin .centre .sous{background:radial-gradient(closest-side,rgba(6,8,20,.7),rgba(6,8,20,.45) 65%,rgba(6,8,20,0));padding:12px 46px;width:fit-content;margin-inline:auto}
+html body .page-travail:not([data-s="zefil"]):not([data-s="data-ga4"]) .ecrin .centre .sous,html body .page-travail:not([data-s="zefil"]):not([data-s="data-ga4"]) .ecrin .centre .nom-marque,html body .page-travail:not([data-s="zefil"]):not([data-s="data-ga4"]) .ecrin .sous{text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.75),0 2px 8px rgba(0,0,0,.3)!important}
+/* Les petits textes clairs de l'écrin : une carte de verre sombre, nette et arrondie, plutôt qu'une tache floue */
+html body .page-travail:not([data-s="zefil"]):not([data-s="data-ga4"]):not([data-s="boz"]) .ecrin .centre .sous,html body .page-travail:not([data-s="zefil"]):not([data-s="data-ga4"]) .ecrin .centre .credit-v20{width:fit-content;max-width:min(760px,92vw);margin-inline:auto!important;padding:8px 18px;border-radius:16px;background:rgba(8,10,24,.46);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);box-shadow:0 10px 24px -14px rgba(0,0,0,.6);text-shadow:0 1px 1px rgba(0,0,0,.5)!important}
+/* À ton rythme : le fond multicolore un peu plus vibrant, sur cette page seulement */
+html body .page-travail[data-s="a-ton-rythme"] .ecrin .fondu{filter:saturate(1.35) contrast(1.06) brightness(1.03)}
 html body .ecrin .logo-memoire{filter:drop-shadow(0 2px 4px rgba(0,0,0,.75)) drop-shadow(0 0 14px rgba(0,0,0,.5))}
 html body .ecrin .sous-memoire{text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 12px rgba(0,0,0,.6)}
 </style>
@@ -2614,9 +2617,12 @@ const GROUPES_V20={
   "memoire-metamorphoses":{e:"Travail individuel"},"livret-accueil":{e:"Travail individuel",c:"Le livret d'accueil commun aux services du Centre communal d'action sociale de Clermont-Ferrand, réalisé pendant le stage de Master 2."},"data-ga4":{e:"Travail individuel"},"gestion-projet":{e:"Travail individuel"},"cadrage-a69":{e:"Travail individuel"},"newsletter-en-vrai":{e:"Travail individuel"},"enquete-mails":{e:"Travail individuel"},"etrange-festival":{e:"Travail individuel"},"infography-project":{e:"Travail individuel"},"skye-events":{e:"Travail individuel"},
   "kithara":{e:"Travail de groupe · 3 étudiants",c:"Une marque de coffrets de voyage inventée de A à Z, du nom au calendrier éditorial, pour le cours Production de contenu numérique."},
   "a-ton-rythme":{e:"Travail de groupe · 4 étudiants",c:"Une campagne de prévention en santé mentale pour le Service de santé universitaire, pensée avec lui, pour le cours Projet de communication numérique."},
-  "galeries-lafayette":{c:"Une étude de réception : des affiches testées auprès d'un panel, puis une stratégie pour attirer un public plus jeune, pour le cours Réception des campagnes de communication."},
+  "galeries-lafayette":{e:"Travail de groupe · 4 étudiants",c:"Une étude de réception : des affiches testées auprès d'un panel, puis une stratégie pour attirer un public plus jeune, pour le cours Réception des campagnes de communication."},
   "basilic":{c:"L'audit du site d'une chaîne de pizzerias : personas, statistiques, enquête et préconisations, pour le cours Stratégie et audit de communication numérique."},
-  "nuit-des-musees":{c:"Une enquête de terrain sur la Nuit européenne des musées : questionnaire, entretien, diagnostic et préconisations, pour le cours Communication culturelle."},
+  "nuit-des-musees":{e:"Travail de groupe · 4 étudiants",c:"Une enquête de terrain sur la Nuit européenne des musées : questionnaire, entretien, diagnostic et préconisations, pour le cours Communication culturelle."},
+  "fragonard":{e:"Travail de groupe · 2 étudiants"},
+  "pere-lucien":{e:"Travail de groupe · 2 étudiants"},
+  "tx-jewelry":{e:"Travail de groupe · 2 étudiants"},
 };
 const badge=t=>`<i>${echap(t.niveau)}</i>${echap(t.annee)}${t.tags?.[0]?` • ${echap(t.tags[0])}`:""}`;
 function tuile(t){
