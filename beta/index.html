@@ -4,6 +4,7 @@
 <base href="../">
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey)return;e.preventDefault();var h=a.getAttribute('href');if(h.length>1)location.hash=h.slice(1);});</script>
 <link rel="stylesheet" href="beta/_atelier/beta-atelier.css">
+<link rel="stylesheet" href="beta/_atelier/beta-portfolio.css">
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -29,7 +30,7 @@
 <link rel="apple-touch-icon" href="img/logo/apple-touch-icon-papillon.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="img/logo/gg-detoure.png">
-<link rel="stylesheet" href="data/v19/polices.css?v=202611121700">
+<link rel="stylesheet" href="data/v20/polices.css?v=202611121700">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Guilhem Mesnier","jobTitle":"Chargé de communication numérique","alumniOf":{"@type":"CollegeOrUniversity","name":"Université Clermont Auvergne"},"knowsAbout":["Identité de marque","Design graphique","Stratégie numérique","Communication interne","Communication publique","Analyse de discours"],"sameAs":["https://www.linkedin.com/in/guilhem-mesnier","https://guilhemmesnier.substack.com/","https://youtube.com/@portfolio_guilhem_mesnier","https://linktr.ee/guilhemmesnier"]}
 </script>
@@ -2428,6 +2429,42 @@ html body #barre.verre-clair .marque span,html body #menu.verre-clair a,html bod
 .une-chap small{display:flex;justify-content:space-between;align-items:center;width:100%;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
 .une-chap small::after{content:"Lire  →";font-weight:700;letter-spacing:.02em;opacity:.9;color:var(--acc,#ffd36a)}
 @media (max-width:820px){.une-chap{grid-template-columns:1fr!important}.une-chap button{min-height:0}}
+
+/* ===== Version 20 (17 décembre 2026) : trois corrections demandées par Guilhem, rien d'autre ===== */
+/* 1. La recherche : le champ reste au-dessus des résultats (il passait derrière les affiches), fond presque plein ;
+      il remonte et disparaît quand on descend, il revient dès qu'on remonte, comme la barre du haut. */
+#cherche .champ{z-index:30;background:rgba(4,7,20,.94);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);box-shadow:0 14px 26px -18px rgba(0,0,0,.85);transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+#cherche .champ.cache-haut{transform:translateY(-110%);box-shadow:none}
+#cherche input{background:#121731;border-color:rgba(255,255,255,.2)}
+@media (prefers-reduced-motion:reduce){#cherche .champ{transition:none}}
+/* 2. Le survol des affiches et des tuiles : contour blanc de 3 px comme en versions 15 et 16, une lueur courte (jamais coupée en carré par une rangée). */
+html body .vignette:hover .affiche,html body .vignette:focus-visible .affiche,html body .vignette:hover .tuile,html body .vignette:focus-visible .tuile,html body .vignette:hover .corps,html body .vignette:focus-visible .corps,html body a.tuile:hover,html body .pl-tuile:hover,html body .pl-tuile:focus-visible,html body .heros-u .u-carte:hover,html body .studio-tuile:hover,html body .maison-tuile:hover,html body .marques-u .marq:hover,html body .marq:hover,html body .marq:focus-visible,html body .defile-holo a:hover{box-shadow:0 0 0 3px #fff,0 0 14px 2px rgba(150,190,255,.2),0 18px 28px -16px rgba(0,0,0,.8)!important}
+html body .holo:hover,html body .affiche:hover{box-shadow:0 0 0 3px #fff,0 0 14px 2px rgba(150,190,255,.2),0 18px 28px -16px rgba(0,0,0,.8)}
+html body.clair .vignette:hover .affiche,html body.clair .vignette:hover .tuile,html body.clair .vignette:hover .corps{box-shadow:0 0 0 3px #14161c,0 18px 28px -16px rgba(0,0,0,.4)!important}
+html body .site-carte:hover,html body .site-carte:focus-visible{outline:3px solid #fff;outline-offset:0}
+/* 3. Le téléphone : plus de grand rond au milieu de la capsule. Le papillon est posé à nu au centre, comme sur ordinateur,
+      et chaque monde a son petit pictogramme devant son nom. */
+@media (max-width:820px){
+  html body #barre .marque,html body #barre .marque:hover{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;width:40px;height:44px;top:4px;margin-left:-20px;border-radius:0}
+  html body #barre .marque img{height:30px!important}
+  html body #mondes-tel a{display:flex!important;align-items:center;justify-content:center;gap:5px}
+  html body #mondes-tel a svg{width:13px;height:13px;flex:none;opacity:.92}
+  html body #mondes-tel a[data-m="real"]{padding-right:24px!important;padding-left:4px}
+  html body #mondes-tel a[data-m="univ"]{padding-left:24px!important;padding-right:4px}
+}
+@media (max-width:820px){html body #mondes-tel a{white-space:nowrap}}
+@media (min-width:480px) and (max-width:820px){html body #mondes-tel{width:min(360px,calc(100% - 104px))!important}}
+@media (max-width:360px){html body #mondes-tel a{font-size:11px!important}html body #mondes-tel a svg{display:none}}
+
+/* 4. (17 décembre au soir) Travail de groupe et crédits, seulement pour BOZ, Zefil, Kithara et À ton rythme ;
+      les petits textes clairs de l'écrin reçoivent une ombre légère pour rester lisibles sur les fonds chargés. */
+html body .ecrin .centre .meta .puce-groupe{font-weight:700}
+html body .ecrin .centre .credit-v20{max-width:640px;margin:14px auto 0;font-size:14px;line-height:1.5;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.6),0 0 26px rgba(0,0,0,.5)}
+html body .page-travail[data-s="zefil"] .ecrin .centre .credit-v20{color:#17126b;text-shadow:0 0 12px rgba(255,255,255,.8)}
+html body .page-travail:not([data-s="zefil"]):not([data-s="data-ga4"]) .ecrin .centre .sous,html body .page-travail:not([data-s="zefil"]):not([data-s="data-ga4"]) .ecrin .centre .nom-marque{text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.6),0 0 26px rgba(0,0,0,.5)}
+html body .page-travail:not([data-s="zefil"]):not([data-s="data-ga4"]):not([data-s="boz"]) .ecrin .centre .sous{background:radial-gradient(closest-side,rgba(6,8,20,.7),rgba(6,8,20,.45) 65%,rgba(6,8,20,0));padding:12px 46px;width:fit-content;margin-inline:auto}
+html body .ecrin .logo-memoire{filter:drop-shadow(0 2px 4px rgba(0,0,0,.75)) drop-shadow(0 0 14px rgba(0,0,0,.5))}
+html body .ecrin .sous-memoire{text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 12px rgba(0,0,0,.6)}
 </style>
 </head>
 <body>
@@ -2471,16 +2508,16 @@ html body #barre.verre-clair .marque span,html body #menu.verre-clair a,html bod
 </div>
 <noscript><p style="padding:100px 20px">Ce portfolio a besoin de JavaScript pour afficher les travaux. Guilhem Mesnier, Master information et communication, Université Clermont Auvergne : identité de marque, design graphique, stratégie numérique, communication des organisations.</p></noscript>
 
-<script src="data/v19/travaux.js?v=202611121700"></script>
-<script src="data/v19/donnees.js?v=202611121700"></script>
-<script src="data/v19/hd.js?v=202611121700"></script>
-<script src="data/v19/articles.js?v=202611121700"></script>
-<script src="data/v19/articles-remis.js?v=202611121700"></script>
-<script src="data/v19/fiches.js?v=202611121700"></script>
-<script src="data/v19/documents.js?v=202611121700"></script>
-<script src="data/v19/decors.js?v=202611121700"></script>
-<script src="data/v19/tmdb.js?v=202611131800"></script>
-<script src="data/v19/tmdb-scenes.js?v=202611141200"></script>
+<script src="data/v20/travaux.js?v=202611121700"></script>
+<script src="data/v20/donnees.js?v=202611121700"></script>
+<script src="data/v20/hd.js?v=202611121700"></script>
+<script src="data/v20/articles.js?v=202611121700"></script>
+<script src="data/v20/articles-remis.js?v=202611121700"></script>
+<script src="data/v20/fiches.js?v=202611121700"></script>
+<script src="data/v20/documents.js?v=202611121700"></script>
+<script src="data/v20/decors.js?v=202611121700"></script>
+<script src="data/v20/tmdb.js?v=202611131800"></script>
+<script src="data/v20/tmdb-scenes.js?v=202611141200"></script>
 <script>
 "use strict";
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -2569,6 +2606,13 @@ const univ=k=>U()[k]||`img/${k}.jpg`;
 
 /* La tuile : la vraie couverture du travail, nette. Sans couverture en paysage (documents écrits), un fond plein aux couleurs du travail et son logo. */
 const COUV={"stage-m1":"img/travaux/stage-m1/tuile.webp","livret-accueil":"img/hd/livret-accueil/s1-p01.webp","memoire-metamorphoses":"img/hd/memoire-metamorphoses/s2-p01.webp","kithara":"img/hd/kithara/s1-p01.webp","zefil":"img/hd/zefil/s1-p01.webp","a-ton-rythme":"img/ssu/charte.jpg","audit-juridique":"img/hd/audit-juridique/s1-p01.webp","analyse-discours":"img/hd/analyse-discours/s1-p01.webp","basilic":"img/hd/basilic/s1-p01.webp","tx-jewelry":"img/hd/tx-jewelry/s1-p01.webp","audit-monoprix":"img/hd/audit-monoprix/s1-p01.webp","preconisations-monoprix":"img/hd/preconisations-monoprix/s1-p01.webp","galeries-lafayette":"img/hd/galeries-lafayette/s1-p01.webp","ess":"img/hd/ess/s1-p01.webp","infography-project":"img/travaux/infography-project/cocktail-p01.jpg","skye-events":"img/posters/skye-events.webp","fragonard":"img/hd/fragonard/s1-p01.webp","boz":"img/hd/boz/s1-p01.webp","nuit-des-musees":"img/hd/nuit-des-musees/s2-p01.webp","etrange-festival":"img/travaux/etrange-festival/etrange-p01.jpg","electric-jazzy-album":"img/m1/jazzy-album-pochette.jpg","moodboard":"img/m1/moodboard-personnel.jpg"};
+/* Version 20 : travail de groupe, seulement pour les travaux nommés par Guilhem (17 décembre 2026). Nombres relevés dans les documents. */
+const GROUPES_V20={
+  boz:{e:"Travail de groupe · 3 étudiants",c:"La charte graphique (l'identité visuelle de la marque) a été créée par Charlyne Beddiaf. La stratégie de marque est un travail de groupe à trois étudiants, construit sur cette charte existante."},
+  zefil:{e:"Travail de groupe",c:"Zefil et son logo bleu sont la marque de Lou Verstiggel, reprise pour ce travail du cours Création et communication. Les vidéos et le podcast ont été réalisés en groupe ; j'ai participé au diaporama."},
+  kithara:{e:"Travail de groupe · 3 étudiants"},
+  "a-ton-rythme":{e:"Travail de groupe · 4 étudiants"}
+};
 const badge=t=>`<i>${echap(t.niveau)}</i>${echap(t.annee)}${t.tags?.[0]?` • ${echap(t.tags[0])}`:""}`;
 function tuile(t){
   const c=COUV[t.slug];
@@ -2967,8 +3011,8 @@ function pageTravail(t){
   ${FOND_PAGE?`<div class="fond-page" style="background-image:url('${FOND_PAGE}')"></div>`:""}${t.slug==="boz"?`<div class="damier g"></div><div class="damier d"></div>`:""}
   <section class="ecrin"><div class="fondu">${video?`<video src="${video}" autoplay muted loop playsinline preload="auto" poster="${t.slug==="nuit-des-musees"?"img/louvre-nuit-premiere-image.jpg":t.slug==="kithara"?"img/kithara/video-premiere-image.jpg":grand(t)}"></video>`:sc||`<div class="art" style="background:${deg(t)}"></div>`}${t.slug==="zefil"?`<video class="incruste" src="video/pub-zefil.mp4" autoplay muted loop playsinline aria-hidden="true"></video>`:""}</div><div class="voile"></div>
     <div class="centre">${solo?"":t.slug==="boz"?`<div class="logo-mascottes"><img src="img/ecrins/boz/bozzy-blanche.png" alt=""><img class="logo" src="${lg}" alt="${echap(t.titre)}"><img class="miroir" src="img/ecrins/boz/bozzy-blanche.png" alt=""></div>`:t.slug==="memoire-metamorphoses"?`<img class="logo logo-memoire" src="img/logos/memoire-metamorphoses.png" alt="Métamorphoses, mémoire de recherche, 2026">`:t.slug==="a-ton-rythme"?`<img class="logo" src="img/ssu/logo-blanc.png" alt="${echap(t.titre)}"><p class="nom-marque">à ton rythme</p>`:`<img class="logo" src="${lg}" alt="${echap(t.titre)}">`}
-      ${solo?vitrine:""}<div class="meta">${pucesUniques([t.annee,t.niveau,t.matiere,t.types[0],...(t.tags||[]).slice(0,5)]).slice(0,6).map(x=>`<span class="puce">${echap(String(x))}</span>`).join("")}</div>
-      <p class="sous">${echap(t.sous)}</p>${boitesK||(solo?"":vitrine)}
+      ${solo?vitrine:""}<div class="meta">${pucesUniques([t.annee,t.niveau,t.matiere,t.types[0],...(t.tags||[]).slice(0,5)]).slice(0,6).map(x=>`<span class="puce">${echap(String(x))}</span>`).join("")}${GROUPES_V20[t.slug]?`<span class="puce puce-groupe">${echap(GROUPES_V20[t.slug].e)}</span>`:""}</div>
+      ${GROUPES_V20[t.slug]?.c?`<p class="credit-v20">${echap(GROUPES_V20[t.slug].c)}</p>`:""}<p class="sous">${echap(t.sous)}</p>${boitesK||(solo?"":vitrine)}
       <div class="boutons"><a class="btn plein" href="#" data-aller="consigne">${I.lecture} Commencer</a>${bl.length>1?`<a class="btn verre" href="#" data-aller="tout">Voir tout le travail</a>`:""}</div></div>
     <div class="bas">Faire défiler</div></section>
   <section class="mission apparait" id="consigne">${brief(t,bl)}</section>
@@ -4027,8 +4071,15 @@ version.init();route();
 const SVG_AGR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
 new MutationObserver(()=>{document.querySelectorAll(".holo[data-g]:not(.a-agr)").forEach(h=>{h.classList.add("a-agr");const b=document.createElement("button");b.type="button";b.className="agrandir";b.setAttribute("aria-label","Agrandir en plein écran");b.innerHTML=SVG_AGR;h.appendChild(b)})}).observe(document.body,{childList:true,subtree:true});
 document.addEventListener("click",e=>{const b=e.target.closest(".holo .agrandir");if(!b)return;setTimeout(()=>{if(!document.fullscreenElement){const f=document.querySelector("#visio .fenetre");(f.requestFullscreen||f.webkitRequestFullscreen||function(){}).call(f)}},60)},true);
+
+/* Version 20 : le champ de recherche remonte quand on descend, revient quand on remonte ; les pictogrammes des deux mondes sur téléphone. */
+(()=>{const c=$("#cherche"),ch=$("#cherche .champ");let y0=0;
+  c.addEventListener("scroll",()=>{const y=c.scrollTop;if(y>140&&y>y0+4)ch.classList.add("cache-haut");else if(y<y0-4||y<=140)ch.classList.remove("cache-haut");y0=y},{passive:true});
+  $("#q").addEventListener("focus",()=>ch.classList.remove("cache-haut"));
+  $$("#mondes-tel a").forEach(a=>{if(!a.querySelector("svg"))a.insertAdjacentHTML("afterbegin",a.dataset.m==="real"?IM.film:IM.eclat)});})();
 </script>
-<a href="index.html" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147482000;background:rgba(10,12,24,.86);color:#fff;font:700 13px system-ui;padding:8px 14px;border-radius:999px;text-decoration:none">⟵ Toutes les versions · bêta de la v19</a>
+<a href="index.html" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147482000;background:rgba(10,12,24,.86);color:#fff;font:700 13px system-ui;padding:8px 14px;border-radius:999px;text-decoration:none">⟵ Toutes les versions · bêta de la v20</a>
 <script src="beta/_atelier/beta-atelier.js"></script>
+<script src="beta/_atelier/beta-portfolio.js"></script>
 </body>
 </html>

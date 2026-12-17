@@ -1,365 +1,219 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <title>Les barres de navigation · Portfolio de Guilhem Mesnier</title>
-<link rel="stylesheet" href="data/v19/polices.css?v=202611121700">
+<link rel="stylesheet" href="data/v20/polices.css?v=202612171900">
+<link rel="icon" href="img/logo/papillons/A.webp">
 <style>
-:root{--fond:#0b0f2a;--texte:#f4f5fb;--doux:rgba(244,245,251,.68)}
+:root{--fond:#0b0f2a;--texte:#f4f5fb;--doux:rgba(244,245,251,.7)}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:"Figtree",system-ui,-apple-system,sans-serif;color:var(--texte);background:radial-gradient(1200px 700px at 15% -10%,#1d2a6e 0%,transparent 60%),radial-gradient(900px 600px at 100% 10%,#3a1c71 0%,transparent 55%),var(--fond);min-height:100vh;-webkit-font-smoothing:antialiased}
-main{max-width:1240px;margin:0 auto;padding:max(36px,env(safe-area-inset-top)) 16px 70px}
-header.tete{text-align:center;margin-bottom:30px}header.tete img{width:70px;height:70px;object-fit:contain}
-h1{font-size:clamp(30px,5vw,48px);margin:10px 0 8px;letter-spacing:-.01em}h2{font-size:clamp(22px,3vw,30px);margin:46px 0 6px}
-.chapeau{color:var(--doux);max-width:760px;margin:0 auto;line-height:1.6;font-size:16px}
-.retour{display:inline-block;margin-top:18px;padding:11px 22px;border-radius:999px;background:#f4f5fb;color:#0c1030;font-weight:700;text-decoration:none}
-nav.sommaire{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:24px 0 0}
-nav.sommaire a{padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:var(--texte);text-decoration:none;font-weight:600;font-size:14px}
-.intro{color:var(--doux);margin:0 0 18px;line-height:1.55}
-/* Barres réelles des versions */
-.version{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:18px;margin:16px 0}
-.version h3{margin:0 0 4px;font-size:19px}.version p{margin:0 0 14px;color:var(--doux);font-size:14.5px;line-height:1.5}
-.cap{display:block;width:100%;height:auto;border-radius:14px;background:#000}
-.tel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
-.tel figure,.version figure{margin:0}.version figcaption{font-size:12.5px;color:var(--doux);margin-top:6px}
-.v1g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:14px}
-/* Nouvelles barres vivantes */
-.demo{position:relative;border-radius:22px;overflow:hidden;margin:16px 0;min-height:190px;background:#111 center/cover no-repeat;border:1px solid rgba(255,255,255,.1)}
-.demo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,25,.15),rgba(5,8,25,.55));pointer-events:none}
-.demo .zone{position:relative;z-index:2;padding:18px}
-.legende{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:0 0 22px 22px;margin:-26px 0 16px;padding:30px 18px 16px;font-size:14.5px;color:var(--doux);line-height:1.55}
-.legende b{color:var(--texte);font-size:17px;display:block;margin-bottom:4px}
-.b{display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:600}
-.b a{color:inherit;text-decoration:none;padding:9px 14px;border-radius:999px;white-space:nowrap;transition:background .25s,color .25s}
-.b img.pap{width:34px;height:34px;object-fit:contain}
-.b .nom{font-weight:700;margin-right:8px;white-space:nowrap}
-.esp{flex:1}
-.ico{width:18px;height:18px;vertical-align:-3px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.defile{overflow-x:auto;scrollbar-width:none}.defile::-webkit-scrollbar{display:none}
-/* 1 Disney+ : rectangle arrondi */
-.n1{background:rgba(10,14,40,.72);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:8px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35);color:#fff}
-.n1 a:hover,.n1 a.on{background:rgba(255,255,255,.14)}
-/* 2 Liquid Glass Apple, clair et lisible */
-.n2{position:relative;border-radius:999px;padding:7px 10px;color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.10));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),0 12px 34px rgba(0,0,0,.30);text-shadow:0 1px 6px rgba(0,0,0,.45)}
-.n2 a:hover,.n2 a.on{background:rgba(255,255,255,.28)}
-/* 3 Papillon au centre */
-.n3{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:rgba(8,12,34,.62);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:6px 12px;color:#fff}
-.n3 .g{display:flex;justify-content:flex-end;gap:4px}.n3 .d{display:flex;gap:4px}
-.n3 img.pap{width:48px;height:48px;margin:0 14px;filter:drop-shadow(0 4px 14px rgba(120,200,255,.45))}
-.n3 a:hover{background:rgba(255,255,255,.14)}
-/* 4 Capsule basse façon Instagram / WhatsApp, avec lentille qui glisse */
-.tel-cadre{width:min(360px,100%);margin:0 auto;height:420px;border-radius:44px;border:10px solid #05060f;position:relative;overflow:hidden;background:#111 center/cover}
-.tel-cadre .ecran{position:absolute;inset:0;overflow:auto;scrollbar-width:none}.tel-cadre .ecran::-webkit-scrollbar{display:none}
-.tel-cadre .ecran img{width:100%;display:block}
-.n4{position:absolute;left:12px;right:12px;bottom:14px;z-index:3;display:grid;grid-template-columns:repeat(5,1fr);padding:6px;border-radius:999px;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 30px rgba(0,0,0,.4)}
-.n4 a{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;text-decoration:none;font-size:10.5px;font-weight:600;padding:7px 0;text-shadow:0 1px 4px rgba(0,0,0,.5)}
-.n4 a .ico{margin:0;width:22px;height:22px}
-.n4 .lentille{position:absolute;z-index:1;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);border-radius:999px;background:rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.7);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
-/* 5 Barre qui se cache au défilement */
-.boite{height:300px;overflow:auto;border-radius:16px;position:relative;scrollbar-width:thin}
-.boite .contenu{height:1100px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.4)),url(img/scenes/kithara.webp) top/cover}
-.n5{position:sticky;top:10px;margin:0 10px;z-index:3;transition:transform .35s ease,opacity .35s;background:rgba(10,14,40,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:6px 10px;color:#fff}
-.n5.cache{transform:translateY(-120%);opacity:0}
-.n5 a:hover{background:rgba(255,255,255,.14)}
-/* 6 Onglets Collections et Playlists, façon plateforme */
-.n6{color:#fff;border-bottom:1px solid rgba(255,255,255,.18);padding:4px 6px;gap:0}
-.n6 a{border-radius:0;padding:14px 16px;position:relative;opacity:.72}.n6 a.on,.n6 a:hover{opacity:1}
-.n6 a.on::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:3px;border-radius:3px;background:#fff}
-/* 7 Rail vertical, comme Disney+ sur ordinateur */
-.n7wrap{display:flex;gap:16px;min-height:300px}
-.n7{width:76px;flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 0;border-radius:22px;background:rgba(8,12,34,.66);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);transition:width .35s;overflow:hidden;color:#fff}
-.n7:hover{width:220px;align-items:stretch;padding:14px 10px}
-.n7 a{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;padding:10px 14px;border-radius:14px;font-weight:600;white-space:nowrap;font-size:14.5px}
-.n7 a:hover{background:rgba(255,255,255,.14)}.n7 a .ico{margin:0;flex:none;width:22px;height:22px}
-.n7 a span{opacity:0;transition:opacity .25s}.n7:hover a span{opacity:1}
-.n7 img.pap{width:40px;height:40px;object-fit:contain;align-self:center;margin-bottom:6px}
-/* 8 Pastille qui s'ouvre, façon île dynamique */
-.n8{margin:0 auto;width:max-content;max-width:100%;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:#05060f;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:padding .4s}
-.n8 .menu{display:flex;gap:2px;max-width:0;overflow:hidden;transition:max-width .55s cubic-bezier(.3,1.2,.5,1)}
-.n8:hover .menu,.n8:focus-within .menu{max-width:760px}
-.n8 a:hover{background:rgba(255,255,255,.14)}
-.n8 img.pap{width:34px;height:34px}
-/* 9 Éditoriale, texte seul */
-.n9{color:#fff;justify-content:space-between;border-top:1px solid rgba(255,255,255,.5);border-bottom:1px solid rgba(255,255,255,.5);padding:8px 4px;font-family:Didot,"Bodoni 72",Georgia,serif;font-weight:400;font-size:16px;letter-spacing:.06em;text-transform:none}
-.n9 .nom{font-size:24px;font-style:italic;letter-spacing:0}
-.n9 a{padding:6px 8px}.n9 a:hover{text-decoration:underline;text-underline-offset:6px}
-/* 10 Bleu nuit, ombre portée façon Nuit des musées */
-.n10{background:linear-gradient(180deg,rgba(18,34,92,.82),rgba(8,14,46,.82));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(160,190,255,.25);border-radius:20px;padding:7px 12px;color:#fff;box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.3);text-shadow:0 2px 10px rgba(0,0,0,.8)}
-.n10 a:hover,.n10 a.on{background:rgba(120,160,255,.22)}
-/* 11 Deux étages : marque en haut, rubriques en dessous */
-.n11{color:#fff;flex-direction:column;align-items:stretch;gap:8px}
-.n11 .h{display:flex;align-items:center;gap:10px;padding:2px 6px}
-.n11 .p{display:flex;gap:8px}
-.n11 .p a{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}.n11 .p a.on,.n11 .p a:hover{background:#fff;color:#0c1030}
-/* 12 Recherche au centre, façon Disney+ */
-.n12{background:rgba(10,14,40,.7);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:7px 10px;color:#fff;gap:10px}
-.n12 .champ{flex:1;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.7);font-weight:500;min-width:140px}
-.n12 a:hover{background:rgba(255,255,255,.14)}
-@media (max-width:700px){.tel{grid-template-columns:1fr}.b{font-size:13.5px}}
-/* 13 novembre au soir : la barre de la version 17 et ses variantes */
-.b17{position:relative;display:flex;align-items:center;gap:10px;margin:0 auto;width:fit-content;max-width:100%;height:62px;padding:0 12px 0 16px;border-radius:999px;color:#fff;font:500 14.5px/1 Figtree,system-ui,sans-serif;
-  background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 18px 40px -18px rgba(0,0,0,.65)}
-.b17 .lis{position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.85),rgba(255,255,255,.28) 22%,rgba(255,255,255,.14) 50%,rgba(255,255,255,.28) 78%,rgba(255,255,255,.75));
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.b17 .cote{display:flex;gap:6px;flex:1;justify-content:flex-end}.b17 .cote+.anneau+.cote{justify-content:flex-start}
-.b17 a{display:flex;align-items:center;gap:8px;height:40px;padding:0 15px;border-radius:999px;color:inherit;text-decoration:none;white-space:nowrap;transition:background .25s}
-.b17 a:hover{background:rgba(255,255,255,.09)}.b17 a.on{background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1px 0 rgba(255,255,255,.25)}
-.b17 a svg{width:18px;height:18px;flex:none}.b17 a.rd{padding:0;width:40px;justify-content:center}
-.b17 .anneau{position:relative;display:grid;place-items:center;width:50px;height:50px;margin:0 16px;border-radius:50%;flex:none;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.12),rgba(255,255,255,.02) 70%);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.42),0 0 0 4px rgba(255,255,255,.05),0 0 18px rgba(170,190,255,.18)}
-.b17 .anneau img{height:32px;width:auto}
-.b17.clair{color:#17126b;background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.55))}
-.b17.clair .lis{background:linear-gradient(115deg,rgba(40,40,70,.5),rgba(40,40,70,.16) 22%,rgba(40,40,70,.1) 50%,rgba(40,40,70,.16) 78%,rgba(40,40,70,.45))}
-.b17.clair a.on{background:rgba(20,20,50,.08);box-shadow:inset 0 0 0 1px rgba(20,20,50,.14)}.b17.clair .anneau{box-shadow:inset 0 0 0 1px rgba(30,30,60,.3)}
-.b17.or .lis{background:linear-gradient(115deg,#f6dc94,rgba(214,170,80,.35) 25%,rgba(214,170,80,.18) 50%,rgba(214,170,80,.35) 75%,#f2d27e)}
-.b17.or .anneau{box-shadow:inset 0 0 0 1px rgba(242,210,126,.75),0 0 18px rgba(242,190,90,.25)}.b17.or a.on{box-shadow:inset 0 0 0 1px rgba(242,210,126,.5)}
-@media (max-width:820px){.b17{height:54px;padding:0 8px;gap:4px}.b17 a span{display:none}.b17 a{padding:0 9px}.b17 .anneau{margin:0 6px;width:44px;height:44px}.b17 .anneau img{height:28px}.b17 a.rd{display:none}.b17 .anneau{margin:0 2px}}
-/* 14 novembre : essais de barres, papillon dans un rond qui dépasse */
-.essais-t{margin:34px 0 6px}
-.zone.z18{padding-top:34px;padding-bottom:34px}
-.b18{position:relative;display:flex;align-items:center;margin:0 auto;width:fit-content;max-width:100%;height:58px;padding:0 9px;border-radius:999px;color:#fff;font:500 14.5px/1 Figtree,system-ui,sans-serif;
-  background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);
-  border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 16px 36px -16px rgba(0,0,0,.6)}
-.b18 .cote{display:flex;gap:4px;flex:1}.b18 .cote.g{justify-content:flex-end}.b18 .cote.d{justify-content:flex-start}
-.b18 a{display:flex;align-items:center;gap:10px;height:42px;padding:0 18px;border-radius:999px;color:inherit;text-decoration:none;white-space:nowrap;transition:background .25s}
-.b18 a:hover{background:rgba(255,255,255,.1)}.b18 a.on{background:rgba(255,255,255,.18)}
-.b18 a svg{width:19px;height:19px;flex:none}.b18 a.rd{padding:0;width:42px;justify-content:center}
-.b18 .rond{position:relative;display:grid;place-items:center;width:76px;height:76px;margin:0 14px;border-radius:50%;flex:none;
-  background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
-  border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -6px 14px rgba(255,255,255,.06),0 12px 26px -10px rgba(0,0,0,.6)}
-.b18 .rond img{height:48px;width:auto}
-.b18.clair{color:#17126b;background:rgba(255,255,255,.62);border-color:rgba(30,30,70,.14);box-shadow:inset 0 1px 0 #fff,0 16px 36px -18px rgba(20,20,60,.45)}
-.b18.clair a.on{background:rgba(20,20,60,.08)}.b18.clair .rond{background:rgba(255,255,255,.7);border-color:rgba(30,30,70,.16)}
-.b18.v12{background:rgba(10,14,40,.55);border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 16px 36px -16px rgba(0,0,0,.7)}
-.b18.v12 .rond{background:rgba(10,14,40,.6);border-color:rgba(255,255,255,.2)}
-@media (max-width:820px){.b18{height:52px;padding:0 6px}.b18 a span{display:none}.b18 .cote{gap:0}.b18 a{padding:0 8px;height:38px}.b18 a svg{width:18px;height:18px}.b18 a.rd{width:34px}.b18 .rond{width:62px;height:62px;margin:0 4px}.b18 .rond img{height:40px}}
-</style></head>
-<body><main>
-<header class="tete"><img src="img/logo/papillons/A.webp" alt="Logo gg de Guilhem Mesnier">
-<h1>Les barres de navigation</h1>
-<p class="chapeau">La barre en haut du portfolio a changé à chaque version. Voici, côte à côte, toutes les barres réellement mises en ligne, de la version 1 à la plus récente, sur ordinateur et sur téléphone. D'abord dix-huit barres où le rond du papillon est fondu dans la barre, puis douze autres barres, vivantes : on peut passer la souris dessus, cliquer, faire défiler.</p>
-<a class="retour" href="index.html">← Toutes les versions du portfolio</a>
-<nav class="sommaire"><a href="#fondues">Le rond fondu dans la barre (version 18)</a><a href="#nouvelles">Les nouvelles barres</a><a href="#versions">Les barres des versions</a><a href="#v1">Les sept styles de la version 1</a></nav></header>
+body{margin:0;font-family:Figtree,Sora,system-ui,-apple-system,sans-serif;color:var(--texte);background:radial-gradient(1200px 700px at 15% -10%,#1d2a6e 0%,transparent 60%),radial-gradient(900px 600px at 100% 10%,#3a1c71 0%,transparent 55%),var(--fond)}
+main{max-width:1320px;margin:0 auto;padding:max(34px,env(safe-area-inset-top)) 16px 80px}
+header.tete{text-align:center}header.tete img{width:66px;height:66px;object-fit:contain}
+h1{font-size:clamp(30px,5vw,50px);margin:8px 0}h2{font-size:clamp(22px,3vw,32px);margin:50px 0 6px}
+.chapeau{color:var(--doux);max-width:820px;margin:0 auto;line-height:1.6}
+.liens{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.liens a{padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:600;font-size:14px}.liens a.plein{background:#f4f5fb;color:#0c1030}
+/* le banc d'essai : à gauche la liste, à droite le vrai site avec la barre choisie posée dessus */
+.banc{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;margin-top:22px}
+.liste{max-height:78vh;overflow:auto;padding-right:6px;display:grid;gap:6px;align-content:start}
+.liste button{text-align:left;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font:inherit;cursor:pointer}
+.liste button b{display:block;font-size:14px}.liste button small{display:block;color:var(--doux);font-size:12px;margin-top:2px}
+.liste button.on{border-color:#e8c77a;background:rgba(232,199,122,.14)}
+.outils{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
+.outils button,.outils select{padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;font:600 13px Figtree,system-ui,sans-serif;cursor:pointer}
+.outils button.on{background:#f4f5fb;color:#0c1030}
+.outils select option{color:#000}
+.ecran-ext{display:grid;place-items:start center;background:rgba(0,0,0,.25);border-radius:22px;padding:14px;border:1px solid rgba(255,255,255,.1)}
+.ecran{position:relative;width:100%;height:78vh;border-radius:16px;overflow:hidden;background:#000;transition:width .4s}
+.ecran.tablette{width:820px;max-width:100%}.ecran.telephone{width:390px;height:min(78vh,844px);border-radius:38px;box-shadow:0 0 0 10px #111,0 0 0 11px #444}
+.ecran iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0b0f2a}
+.couche{position:absolute;inset:0;pointer-events:none;z-index:2}
+.couche .bb{pointer-events:auto}
+.aide-banc{color:var(--doux);font-size:13px;margin:8px 0 0}
+@media (max-width:900px){.banc{grid-template-columns:1fr}.liste{max-height:none;grid-auto-flow:column;grid-auto-columns:220px;overflow-x:auto}}
+/* la galerie : chaque barre sur un morceau du vrai site, qu'on peut faire défiler */
+.galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(600px,100%),1fr));gap:18px;margin-top:16px}
+.carte{border-radius:22px;overflow:hidden;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1)}
+.carte .ecran{height:380px;border-radius:0}
+.carte .txt{padding:14px 16px 16px}.carte .txt b{font-size:16.5px}.carte .txt p{margin:4px 0 10px;color:var(--doux);font-size:14px;line-height:1.5}
+.carte .txt button{padding:8px 14px;border-radius:999px;border:0;background:#f4f5fb;color:#0c1030;font-weight:700;cursor:pointer}
+.pastille{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:rgba(232,199,122,.16);color:#f1d48a;margin-right:6px}
 
-<section id="fondues"><h2>🫧 Les barres de la version 18 : le rond fondu dans la barre</h2>
-<p class="intro">Ici, le papillon n'est plus posé dans un rond <i>au-dessus</i> de la barre : le rond fait partie de la barre elle-même. Le bord de la barre s'arrondit, se gonfle et enveloppe le papillon d'un seul trait, comme une goutte qui se forme. Chaque barre essaie une forme, un contour, un verre et une famille de pictogrammes différents. Elles sont vivantes : on peut passer la souris, cliquer et changer la taille de l'écran.</p>
-<div class="fb-choix"><span>Voir sur</span><button class="on" data-l="0">Ordinateur</button><button data-l="430">Téléphone</button></div>
-<div id="fb-liste"></div>
-</section>
-<style>
-.fb-choix{display:flex;gap:8px;align-items:center;margin:6px 0 18px;color:var(--doux);font-size:14px}
-.fb-choix button{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:7px 15px;font:600 13px inherit;cursor:pointer}
-.fb-choix button.on{background:#f4f5fb;color:#0c1030}
-.fb-scene{position:relative;border-radius:22px;overflow:hidden;margin:16px 0 0;padding:34px 18px;background:#111 center/cover no-repeat;border:1px solid rgba(255,255,255,.1)}
-.fb-scene::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 60%)}
-.fb{position:relative;margin:0 auto;width:100%;max-width:var(--max,1040px);transition:max-width .4s}
-.fb .coupe,.fb .fond,.fb svg.trait{position:absolute;left:0;top:0;width:100%;height:100%}
-.fb .fond{-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);background:var(--fill,rgba(14,18,48,.55))}
-.fb svg.trait{overflow:visible;pointer-events:none}
-.fb .grp{position:absolute;display:flex;align-items:center;gap:2px}
-.fb .grp a{display:flex;align-items:center;gap:7px;padding:9px 10px;border-radius:999px;color:var(--txt,#fff);text-decoration:none;font:500 14px/1 Figtree,system-ui,sans-serif;white-space:nowrap;position:relative;transition:background .25s,transform .2s,color .25s}
-.fb .grp a svg{width:20px;height:20px;flex:none}
-.fb .grp a:hover{transform:translateY(-1px)}
-.fb .grp a.on{background:var(--on,rgba(255,255,255,.16))}
-.fb.ind-point .grp a.on{background:none}.fb.ind-point .grp a.on::after{content:"";position:absolute;left:50%;bottom:1px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--acc,#f2d28a)}
-.fb.ind-trait .grp a.on{background:none}.fb.ind-trait .grp a.on::after{content:"";position:absolute;left:22%;right:22%;bottom:0;height:2px;border-radius:2px;background:var(--acc,#f2d28a)}
-.fb.ind-lueur .grp a.on{background:none;color:var(--acc,#7ff3ff);text-shadow:0 0 12px var(--acc,#7ff3ff)}
-.fb .logo{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);border-radius:50%;cursor:pointer}
-.fb .logo img{width:100%;height:100%;object-fit:contain;transition:transform .7s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
-.fb .logo:hover img{transform:rotateY(180deg)}
-.fb .rd{padding:9px!important}
-.fb.serre .grp a{padding:9px 7px;gap:6px;font-size:13.5px}.fb.serre .grp{gap:0}
-.fb.etroit .grp a span{display:none}.fb.etroit .grp a{padding:9px}
-.fb.etroit .grp a.plus{display:none}
-.fb-leg{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:0 0 22px 22px;margin:-22px 0 18px;padding:30px 18px 16px;font-size:14.5px;color:var(--doux,#c9cdea);line-height:1.55}
-.fb-leg b{display:block;color:#fff;margin-bottom:4px}
-/* textes sombres pour les verres clairs */
-.fb.clair{--txt:#14183a;--on:rgba(20,24,58,.1)}
-</style>
-<script>
-(()=>{
-const IC={
- fin:{a:'<path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9v10.5h13V9"/><path d="M10 19.5v-5h4v5"/>',t:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9.2 5 2.8-5 2.8z"/>',c:'<rect x="4" y="8" width="16" height="12" rx="2.5"/><path d="M6.5 5h11M9 2.5h6"/>',u:'<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M18.5 16.5v4M16.5 18.5h4"/>',p:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.2-3.8 4.1-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/>',m:'<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5z"/>',r:'<circle cx="10.8" cy="10.8" r="6.3"/><path d="m20 20-4.6-4.6"/>'},
- plein:{a:'<path d="M11.2 3.3a1.3 1.3 0 0 1 1.6 0l8 6.3c.5.4.2 1.2-.4 1.2H19v8.7a1.5 1.5 0 0 1-1.5 1.5H14.5v-5.5h-5V21H6.5A1.5 1.5 0 0 1 5 19.5v-8.7H3.6c-.6 0-.9-.8-.4-1.2z"/>',t:'<path d="M5.5 4.5h13a2.5 2.5 0 0 1 2.5 2.5v10a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17V7a2.5 2.5 0 0 1 2.5-2.5zm4.6 4.2v6.6l5.6-3.3z"/>',c:'<rect x="3.5" y="8" width="17" height="12.5" rx="2.6"/><rect x="6" y="5" width="12" height="1.8" rx=".9" opacity=".7"/><rect x="8.5" y="2.3" width="7" height="1.6" rx=".8" opacity=".45"/>',u:'<path d="M11 2.8c.6 4.4 2.4 6.2 6.8 6.8-4.4.6-6.2 2.4-6.8 6.8-.6-4.4-2.4-6.2-6.8-6.8 4.4-.6 6.2-2.4 6.8-6.8zM18.5 14.5c.3 2 1.1 2.8 3.1 3.1-2 .3-2.8 1.1-3.1 3.1-.3-2-1.1-2.8-3.1-3.1 2-.3 2.8-1.1 3.1-3.1z"/>',p:'<circle cx="12" cy="8.3" r="4.3"/><path d="M3.8 20.2c1-4.3 4.2-6.6 8.2-6.6s7.2 2.3 8.2 6.6c.1.5-.3.8-.8.8H4.6c-.5 0-.9-.3-.8-.8z"/>',m:'<path d="M12 3.5c4.9 0 8.8 3.3 8.8 7.4s-3.9 7.4-8.8 7.4c-1 0-1.9-.1-2.8-.4l-4.6 2.3 1.2-3.9C4.2 15 3.2 13 3.2 10.9c0-4.1 3.9-7.4 8.8-7.4z"/>',r:'<path d="M10.8 3.5a7.3 7.3 0 0 1 5.9 11.6l3.9 3.9a1.2 1.2 0 0 1-1.7 1.7l-3.9-3.9A7.3 7.3 0 1 1 10.8 3.5zm0 2.3a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/>'}
-};
-IC.gras=IC.fin;IC.duo=IC.fin;IC.couleur=IC.plein;
-const COUL={a:"#ffb86b",t:"#ff6b9a",c:"#8fd3ff",u:"#f2d28a",p:"#9df0c0",m:"#c7a6ff",r:"#ffffff"};
-function svgIc(k,jeu){const f=jeu==="plein"||jeu==="couleur";const w=jeu==="gras"?2.2:1.5;
- const st=f?`fill="${jeu==="couleur"?COUL[k]:"currentColor"}"`:`fill="${jeu==="duo"?"currentColor":"none"}" fill-opacity="${jeu==="duo"?.22:1}" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
- return `<svg viewBox="0 0 24 24" ${st}>${IC[jeu][k]}</svg>`}
-const LIENS=[["a","Accueil"],["t","Mes réalisations"],["c","Collections"],["u","Mon univers"],["p","À propos"],["m","Contact"]];
-/* Le chemin de la barre : un rectangle arrondi dont le bord se gonfle (ou se creuse) autour du papillon, d'un seul trait lisse. */
-function chemin(W,H,y0,bosses,ray){
- const y1=y0+H,r=Math.min(ray,H/2),haut=[],bas=[];
- bosses.slice().sort((a,b)=>a.x-b.x).forEach(b=>{const w=b.R*1.8,c=b.R*1.04,k=b.pointu;
-  if(b.h){const yp=y0-b.h;haut.push(k?`L${b.x-w},${y0} C${b.x-w*.55},${y0} ${b.x-b.R*.5},${yp} ${b.x},${yp} C${b.x+b.R*.5},${yp} ${b.x+w*.55},${y0} ${b.x+w},${y0}`:`L${b.x-w},${y0} C${b.x-w*.45},${y0} ${b.x-c},${yp} ${b.x},${yp} C${b.x+c},${yp} ${b.x+w*.45},${y0} ${b.x+w},${y0}`)}
-  if(b.b){const yp=y1+b.b;bas.unshift(k?`L${b.x+w},${y1} C${b.x+w*.55},${y1} ${b.x+b.R*.5},${yp} ${b.x},${yp} C${b.x-b.R*.5},${yp} ${b.x-w*.55},${y1} ${b.x-w},${y1}`:`L${b.x+w},${y1} C${b.x+w*.45},${y1} ${b.x+c},${yp} ${b.x},${yp} C${b.x-c},${yp} ${b.x-w*.45},${y1} ${b.x-w},${y1}`)}});
- return `M${r},${y0} ${haut.join(" ")} L${W-r},${y0} A${r},${r} 0 0 1 ${W},${y0+r} L${W},${y1-r} A${r},${r} 0 0 1 ${W-r},${y1} ${bas.join(" ")} L${r},${y1} A${r},${r} 0 0 1 0,${y1-r} L0,${y0+r} A${r},${r} 0 0 1 ${r},${y0} Z`}
-const PAP="img/logo/papillons/";
-/* Les barres : forme, verre, contour, pictogrammes, indicateur, fond de démonstration */
-const BARRES=[
- {t:"La goutte de verre",f:{H:58,haut:22,bas:22,R:40},s:"verre",jeu:"fin",ind:"",sc:"kithara",logo:"A",l:"Le bord du haut et celui du bas se gonflent tous les deux autour du papillon : la barre devient une lentille au centre. Verre sombre, contour blanc très fin, pictogrammes en trait fin d'Apple."},
- {t:"Le dôme doré",f:{H:58,haut:26,R:42},s:"or",jeu:"fin",ind:"point",sc:"etrange-festival",logo:"g-or",l:"Seul le haut se gonfle, comme un dôme. Le contour est un dégradé d'or, l'onglet actif est marqué d'un petit point doré sous le mot."},
- {t:"Le médaillon suspendu",f:{H:56,bas:30,R:40},s:"sarcelle",jeu:"plein",ind:"",sc:"zefil",logo:"b-bleu-or",l:"Le bas se gonfle et le papillon pend sous la barre comme un médaillon. Verre teinté sarcelle, liseré d'or, pictogrammes pleins."},
- {t:"La perle sur un fil",f:{H:40,haut:20,bas:20,R:34},s:"noir",jeu:"fin",ind:"trait",sc:"galeries-lafayette",logo:"A",l:"Une barre très fine (quarante pixels) qui grossit d'un coup autour du papillon, comme une perle enfilée. Noir mat, aucun contour, un trait doré sous l'onglet actif."},
- {t:"Le néon",f:{H:58,haut:20,bas:20,R:38},s:"neon",jeu:"fin",ind:"lueur",sc:"baraka-jeux",logo:"u-turquoise",l:"Le contour est un tube de néon cyan qui brille, l'onglet actif s'allume de la même lumière. Pour un univers plus nocturne."},
- {t:"L'arc-en-ciel",f:{H:58,haut:24,bas:24,R:40},s:"arc",jeu:"duo",ind:"",sc:"electric-jazzy-album",logo:"b-arc-en-ciel",l:"Le contour fait tout le tour en dégradé arc-en-ciel, comme les papillons irisés de la planche. Pictogrammes en deux tons : trait plein et fond léger."},
- {t:"Le verre clair d'Apple",f:{H:60,haut:20,bas:20,R:40},s:"clair",jeu:"fin",ind:"",sc:"livret-accueil",logo:"A",l:"Un verre blanc et lumineux, texte presque noir. C'est la barre la plus proche des menus de macOS, avec le papillon pris dans la même matière."},
- {t:"Pop, encre et ombre pleine",f:{H:58,haut:22,R:40},s:"pop",jeu:"gras",ind:"",sc:"a-ton-rythme-affiches-vif",logo:"A",l:"Un fond crème, un contour d'encre épais et une ombre pleine décalée, comme un autocollant. Pictogrammes en trait gras."},
- {t:"La pointe",f:{H:58,haut:24,bas:24,R:40,pointu:true},s:"chrome",jeu:"fin",ind:"",sc:"skye-events",logo:"u-chrome",l:"La bosse se termine en ogive au lieu d'être ronde : un losange adouci autour du papillon. Contour chromé, argent et nacre."},
- {t:"Le carré doux",f:{H:58,haut:22,bas:22,R:40},s:"verre",ray:18,jeu:"plein",ind:"",sc:"odette-du-puigaudeau",logo:"A",l:"Les bouts de la barre sont des coins arrondis et non plus des demi-cercles. Plus architectural, plus proche d'une fenêtre."},
- {t:"La goutte à gauche",f:{H:58,haut:20,bas:20,R:38,x:"g"},s:"or",jeu:"fin",ind:"pastille",sc:"boz",logo:"g-or",l:"Le papillon quitte le centre et se loge dans une goutte au bout gauche de la barre, à la place d'un logo classique. Tous les liens suivent à sa droite."},
- {t:"Deux gouttes : le papillon et la loupe",f:{H:56,haut:18,bas:18,R:38,loupe:true},s:"verre",jeu:"fin",ind:"",sc:"kithara",logo:"A",l:"Une deuxième petite goutte se forme au bout droit pour la recherche. Les deux ronds sont nés de la même barre."},
- {t:"L'aurore",f:{H:58,haut:22,bas:22,R:40},s:"aurore",jeu:"fin",ind:"",sc:"etrange-festival",logo:"u-pastel",l:"Le verre est teinté d'une aurore violette, rose et orangée, comme le ciel de l'accueil. Contour blanc léger."},
- {t:"Le pointillé",f:{H:58,haut:22,bas:22,R:40},s:"pointille",jeu:"fin",ind:"trait",sc:"zefil",logo:"A",l:"Un contour en pointillés ronds, comme la ligne de la fiche d'identité des travaux. Discret et dessiné à la main."},
- {t:"Double contour",f:{H:58,haut:24,bas:24,R:40},s:"double",jeu:"fin",ind:"",sc:"galeries-lafayette",logo:"b-bleu-or",l:"Deux traits parallèles suivent la forme : un or à l'extérieur, un blanc à l'intérieur. Un écrin de bijou."},
- {t:"La nuit étoilée",f:{H:58,haut:22,bas:22,R:40},s:"etoiles",jeu:"plein",ind:"point",sc:"baraka-jeux",logo:"A",l:"Le fond de la barre est un petit ciel bleu nuit semé d'étoiles, comme le fond du portfolio."},
- {t:"Couleurs par rubrique",f:{H:58,haut:22,bas:22,R:40},s:"noir",jeu:"couleur",ind:"",sc:"electric-jazzy-album",logo:"b-ciel-or",l:"Chaque pictogramme a sa couleur : orange pour l'accueil, rose pour les réalisations, bleu pour les collections, or pour l'univers. Une barre plus joyeuse."},
- {t:"Pictogrammes seuls",f:{H:60,haut:24,bas:24,R:42},s:"sarcelle",jeu:"plein",ind:"point",sc:"skye-events",logo:"g-or",seuls:true,l:"Aucun mot, seulement les pictogrammes de chaque côté du papillon. C'est aussi la forme que prennent toutes les barres sur téléphone."}
-];
-const STYLES={
- verre:{fill:"rgba(14,18,48,.5)",trait:[["rgba(255,255,255,.42)",1]]},
- or:{fill:"rgba(12,14,40,.62)",trait:[["url(#g-or)",1.6]],acc:"#f2d28a"},
- sarcelle:{fill:"linear-gradient(90deg,rgba(10,70,80,.62),rgba(14,30,70,.62))",trait:[["url(#g-or)",1.4]]},
- noir:{fill:"rgba(6,6,10,.78)",trait:[]},
- neon:{fill:"rgba(4,10,24,.6)",trait:[["#7ff3ff",1.6]],glow:"#25d8f5",acc:"#7ff3ff"},
- arc:{fill:"rgba(12,14,40,.55)",trait:[["url(#g-arc)",2]]},
- clair:{fill:"rgba(255,255,255,.62)",trait:[["rgba(255,255,255,.95)",1]],clair:1},
- pop:{fill:"#fff6e6",trait:[["#2a0b3d",2.6]],ombre:"#2a0b3d",clair:1},
- chrome:{fill:"linear-gradient(180deg,rgba(40,44,70,.7),rgba(10,12,30,.7))",trait:[["url(#g-chrome)",1.8]]},
- aurore:{fill:"linear-gradient(90deg,rgba(120,40,190,.5),rgba(230,70,140,.45),rgba(255,150,80,.45))",trait:[["rgba(255,255,255,.5)",1]]},
- pointille:{fill:"rgba(14,18,48,.5)",trait:[["rgba(255,255,255,.75)",1.6,"0.1 6"]]},
- double:{fill:"rgba(12,14,40,.6)",trait:[["url(#g-or)",1.6],["rgba(255,255,255,.55)",.8,"",4]]},
- etoiles:{fill:"radial-gradient(1px 1px at 12% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 33% 70%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 58% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 77% 64%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 90% 35%,#fff 50%,transparent 51%),linear-gradient(180deg,rgba(14,22,70,.82),rgba(8,10,36,.82))",trait:[["rgba(255,255,255,.3)",1]]}
-};
-const DEFS=`<defs><linearGradient id="g-or" x1="0" x2="1"><stop offset="0" stop-color="#a87b2c"/><stop offset=".5" stop-color="#ffe6a3"/><stop offset="1" stop-color="#a87b2c"/></linearGradient><linearGradient id="g-arc" x1="0" x2="1"><stop offset="0" stop-color="#ff6b6b"/><stop offset=".2" stop-color="#ffb86b"/><stop offset=".4" stop-color="#ffe66b"/><stop offset=".6" stop-color="#6bffb0"/><stop offset=".8" stop-color="#6bc4ff"/><stop offset="1" stop-color="#c76bff"/></linearGradient><linearGradient id="g-chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#9aa3b8"/><stop offset=".55" stop-color="#e8ecf5"/><stop offset="1" stop-color="#6d7489"/></linearGradient></defs>`;
-const L=document.getElementById("fb-liste");
-L.innerHTML=`<svg width="0" height="0" style="position:absolute">${DEFS}</svg>`+BARRES.map((b,i)=>`<div class="fb-scene" style="background-image:url(img/scenes/${b.sc}.webp)"><div class="fb ${STYLES[b.s].clair?"clair":""} ${b.ind?"ind-"+b.ind:""}" data-i="${i}"><div class="coupe"><div class="fond"></div></div><svg class="trait"></svg><div class="grp g"></div><a class="logo" href="#" aria-label="Accueil"><img src="${PAP}${b.logo}.webp" alt=""></a><div class="grp d"></div></div></div><div class="fb-leg"><b>Barre ${i+1} : ${b.t}</b>${b.l}</div>`).join("");
-function lien([k,t],jeu,on,plus){return `<a href="#"${on?' class="on"':""}${plus?' class="plus"':""}>${svgIc(k,jeu)}<span>${t}</span></a>`}
-function dessiner(el){
- const b=BARRES[+el.dataset.i],st=STYLES[b.s],f=b.f,W=el.clientWidth,et=W<720||b.seuls||(b.f.loupe&&W<1010);el.classList.toggle("etroit",et);el.classList.toggle("serre",!!b.f.loupe);
- const H=f.H,R=f.R*(W<520?.85:1),haut=f.haut||0,bas=f.bas||0,y0=haut+6,T=H+haut+bas+12;el.style.height=T+"px";
- const rb=(b.ray??H/2),x=f.x==="g"?rb+R*1.8+6:W/2;const bosses=[{x,R,h:haut,b:bas,pointu:f.pointu}];
- const Rl=R*.62,wl=Rl*1.8;if(f.loupe)bosses.push({x:W-rb-wl-6,R:Rl,h:haut*.55,b:bas*.55});
- const d=chemin(W,H,y0,bosses,b.ray??H/2);
- const fo=el.querySelector(".fond"),cp=el.querySelector(".coupe");const mk=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${W}' height='${T}' viewBox='0 0 ${W} ${T}'><path d='${d}'/></svg>`)}")`;fo.style.webkitMaskImage=fo.style.maskImage=mk;fo.style.webkitMaskSize=fo.style.maskSize="100% 100%";fo.style.webkitMaskRepeat=fo.style.maskRepeat="no-repeat";fo.style.background=st.fill;
- const sv=el.querySelector("svg.trait");sv.setAttribute("viewBox",`0 0 ${W} ${T}`);
- sv.innerHTML=(st.ombre?`<path d="${d}" fill="${st.ombre}" transform="translate(4 5)" style="mix-blend-mode:normal"/><path d="${d}" fill="${st.fill}"/>`:"")+st.trait.map(([c,w,da,ins])=>`<path d="${ins?chemin(W-ins*2,H-ins*2,y0+ins,bosses.map(q=>({...q,x:q.x-ins,R:q.R-ins*.6})),(b.ray??H/2)-ins):d}" ${ins?`transform="translate(${ins} 0)"`:""} fill="none" stroke="${c}" stroke-width="${w}" ${da?`stroke-dasharray="${da}" stroke-linecap="round"`:""} ${st.glow?`style="filter:drop-shadow(0 0 4px ${st.glow}) drop-shadow(0 0 10px ${st.glow})"`:""}/>`).join("");
- if(st.ombre)fo.style.background="transparent";
- if(st.acc)el.style.setProperty("--acc",st.acc);
- const lo=el.querySelector(".logo"),taille=Math.min(R*1.7,H+haut+bas-6);lo.style.width=lo.style.height=taille+"px";lo.style.left=x+"px";lo.style.top=(y0+H/2+(bas-haut)/2)+"px";
- const g=el.querySelector(".grp.g"),dr=el.querySelector(".grp.d"),jeu=b.jeu,marge=R*1.85;
- const tous=LIENS.map((l,i)=>lien(l,jeu,i===1&&!0?false:i===0,i===4&&W<720));
- const loupe=`<a href="#" class="rd" aria-label="Recherche">${svgIc("r",jeu==="couleur"?"plein":jeu)}</a>`;
- [g,dr].forEach(z=>{z.style.top=y0+"px";z.style.height=H+"px"});
- if(f.x==="g"){g.style.display="none";dr.style.left=(x+marge)+"px";dr.style.right="14px";dr.style.justifyContent="space-between";dr.innerHTML=tous.join("")+loupe}
- else{g.style.left="14px";g.style.right=(W-x+marge)+"px";g.style.justifyContent="space-evenly";dr.style.left=(x+marge)+"px";dr.style.right=(f.loupe?rb+wl*2+14:14)+"px";dr.style.justifyContent="space-evenly";g.innerHTML=tous.slice(0,3).join("");dr.innerHTML=tous.slice(3).join("")+(f.loupe?"":loupe);
-  if(f.loupe){let q=el.querySelector(".fb-loupe");if(!q){q=document.createElement("a");q.className="fb-loupe";q.href="#";el.appendChild(q)}q.innerHTML=svgIc("r",jeu);q.style.cssText=`position:absolute;left:${bosses[1].x}px;top:${y0+H/2}px;transform:translate(-50%,-50%);color:var(--txt,#fff);display:grid;place-items:center;width:${R}px;height:${R}px`;q.firstChild.style.cssText="width:22px;height:22px"}}
- el.querySelectorAll(".grp a").forEach(a=>a.onclick=e=>{e.preventDefault();el.querySelectorAll(".grp a").forEach(z=>z.classList.remove("on"));a.classList.add("on")});
- el.querySelector(".logo").onclick=e=>e.preventDefault();
-}
-const tout=()=>document.querySelectorAll(".fb").forEach(dessiner);
-const vu=new WeakMap(),ro=new ResizeObserver(es=>es.forEach(e=>{const w=Math.round(e.contentRect.width);if(vu.get(e.target)!==w){vu.set(e.target,w);dessiner(e.target)}}));document.querySelectorAll(".fb").forEach(f=>ro.observe(f));tout();
-document.querySelectorAll(".fb-choix button").forEach(bt=>bt.onclick=()=>{document.querySelectorAll(".fb-choix button").forEach(x=>x.classList.toggle("on",x===bt));document.querySelectorAll(".fb").forEach(f=>f.style.setProperty("--max",+bt.dataset.l?bt.dataset.l+"px":"1040px"));setTimeout(tout,450);setTimeout(tout,60)});
-})();
-</script>
+/* ===================== LES BARRES ===================== */
+.bb{position:absolute;left:50%;top:14px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:6px 8px;color:#fff;font:600 13.5px/1 Figtree,system-ui,sans-serif;white-space:nowrap;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s;max-width:calc(100% - 24px)}
+.bb.cachee{transform:translate(-50%,-140%);opacity:0}
+.bb a{display:flex;align-items:center;gap:7px;padding:9px 13px;border-radius:999px;color:inherit;text-decoration:none;transition:background .25s,color .25s}
+.bb a svg{width:17px;height:17px;flex:none}
+.bb a:hover{background:rgba(255,255,255,.14)}
+.bb a.on{background:rgba(255,255,255,.2)}
+.bb .pap{display:grid;place-items:center;margin:0 10px}.bb .pap img{height:36px;width:auto;transition:transform .6s cubic-bezier(.2,.8,.2,1)}.bb .pap:hover img{transform:rotateY(180deg)}
+.bb .loupe{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);margin-left:4px}.bb .loupe svg{width:18px;height:18px}
+.bb .lib{display:inline}
+/* formes */
+.f-capsule{border-radius:999px}
+.f-rect{border-radius:16px}
+.f-ile{gap:10px;background:none!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.f-ile .grp{display:flex;gap:2px;padding:5px;border-radius:999px}
+.f-ligne{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom:1px solid rgba(255,255,255,.5)!important;border-radius:0;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.f-ligne a.on{background:none;box-shadow:inset 0 -2px 0 #fff;border-radius:0}
+.f-dock{top:auto;bottom:16px;border-radius:26px;padding:8px}
+.f-dock a{flex-direction:column;gap:4px;font-size:11px;padding:8px 10px;border-radius:16px}.f-dock a svg{width:21px;height:21px}
+.bb.f-dock.cachee{transform:translate(-50%,140%)}
+.f-rail{left:14px;top:50%;transform:translateY(-50%);flex-direction:column;border-radius:26px;padding:8px}
+.f-rail a .lib{display:none}.f-rail a{padding:11px}.f-rail .pap{margin:6px 0}
+.bb.f-rail.cachee{transform:translate(-140%,-50%)}
+.f-etages{flex-direction:column;border-radius:22px;padding:8px 10px}
+.f-etages .rang{display:flex;gap:2px}
+.f-coupe{border-radius:4px;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%);padding:6px 22px}
+.f-onglets{border-radius:14px;padding:4px}.f-onglets a{border-radius:10px}.f-onglets a.on{background:#fff;color:#0b1030}
+.f-gauche{left:16px;transform:none}.bb.f-gauche.cachee{transform:translateY(-140%)}
+.f-pastille{padding:5px}.f-pastille a .lib{display:none}.f-pastille a{padding:10px}
+/* verres */
+.v-clair{background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 42%,rgba(255,255,255,.11));border:1px solid rgba(255,255,255,.24);box-shadow:0 16px 38px -14px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.42);-webkit-backdrop-filter:blur(16px) saturate(185%) brightness(.84);backdrop-filter:blur(16px) saturate(185%) brightness(.84)}
+.v-fume{background:rgba(10,12,24,.62);border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 34px -14px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%)}
+.v-sarcelle{background:linear-gradient(135deg,rgba(31,143,147,.55),rgba(14,76,87,.55));border:1px solid rgba(127,224,220,.5);box-shadow:0 14px 34px -14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.35);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%)}
+.v-or{background:linear-gradient(135deg,rgba(20,16,8,.55),rgba(40,30,10,.5));border:1.5px solid rgba(232,199,122,.85);box-shadow:0 14px 34px -14px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,236,190,.4);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);color:#fbecc4}
+.v-givre{background:rgba(255,255,255,.32);border:1px solid rgba(255,255,255,.6);color:#0c1030;box-shadow:0 14px 34px -14px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(30px) saturate(200%) brightness(1.1);backdrop-filter:blur(30px) saturate(200%) brightness(1.1)}
+.v-givre .loupe{background:rgba(255,255,255,.5);border-color:rgba(12,16,48,.25)}
+.v-transparent{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);text-shadow:0 1px 3px rgba(0,0,0,.65)}
+.v-nuit{background:#0d1130;border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 34px -14px rgba(0,0,0,.8)}
+.v-nacre{background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:2px solid transparent;background-clip:padding-box;box-shadow:0 0 0 2px transparent,0 14px 34px -14px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);position:absolute}
+.v-nacre::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:linear-gradient(120deg,#9ff,#f9c,#ffd98a,#9cf,#c9f);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.v-ile .grp{background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 42%,rgba(255,255,255,.11));border:1px solid rgba(255,255,255,.24);box-shadow:0 14px 34px -14px rgba(0,0,0,.65);-webkit-backdrop-filter:blur(16px) saturate(185%) brightness(.84);backdrop-filter:blur(16px) saturate(185%) brightness(.84)}
+/* actif : variantes */
+.a-souligne a.on{background:none;box-shadow:inset 0 -2px 0 currentColor;border-radius:0}
+.a-point a.on{background:none;position:relative}.a-point a.on::after{content:"";position:absolute;left:50%;bottom:2px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#e8c77a}
+.a-or a.on{background:linear-gradient(135deg,#f7dfa6,#e2be78 52%,#c8974a);color:#1c1405}
+.a-sarcelle a.on{background:#1f8f93;color:#fff}
+/* pas de libellés */
+.sans-lib .lib{display:none}.sans-lib a{padding:10px}
+.ecran{container-type:inline-size}
+@container (max-width:900px){.bb .lib{display:none}.bb a{padding:10px}.f-dock .lib{display:inline;font-size:10px}}
+@media (max-width:640px){.bb .lib{display:none}.bb a{padding:10px}.f-dock .lib{display:inline;font-size:10px}}
+</style></head><body><main>
+<header class="tete"><img src="img/logo/papillons/A.webp" alt="Logo gg de Guilhem Mesnier"><h1>Les barres de navigation</h1>
+<p class="chapeau">Toutes les barres sont de vraies barres en HTML, jamais des captures. Derrière chacune, c'est le vrai portfolio (la dernière version) qu'on fait défiler : on voit tout de suite la transparence, la lisibilité et le comportement quand la barre se cache. La barre du site final reste celle de la version 19 ; celles-ci sont des propositions.</p>
+<div class="liens"><a class="plein" href="#banc">Le banc d'essai</a><a href="#galerie">Toutes les barres</a><a href="beta/">La bêta</a><a href="beta/histoire-du-logo.html">L'histoire du logo</a><a href="barres-v19.html">Les barres jusqu'à la version 19</a><a href="index.html">Toutes les versions</a></div></header>
 
-<section id="nouvelles"><h2>✨ Les nouvelles barres</h2>
-<p class="intro">En tête, la barre de la version 17 et ses variantes. Les suivantes reprennent chacune une demande faite pendant la fabrication du portfolio : le rectangle arrondi de Disney+, le verre lisible d'Apple, le papillon au centre, la capsule du bas comme Instagram ou WhatsApp, la barre qui disparaît quand on descend.</p>
+<h2 id="banc">🧪 Le banc d'essai</h2>
+<p class="chapeau" style="margin:0">Choisis une barre à gauche, une taille d'écran et une page. Fais défiler le site dans le cadre : la barre suit le défilement (elle se cache en descendant, revient en remontant, si l'option est cochée).</p>
+<div class="banc"><div class="liste" id="liste"></div>
+<div><div class="outils" id="outils"><button data-ecran="" class="on">Ordinateur</button><button data-ecran="tablette">Tablette</button><button data-ecran="telephone">Téléphone</button>
+<select id="page"><option value="#/">Accueil</option><option value="#/t/kithara">Kithara</option><option value="#/t/boz">BOZ</option><option value="#/t/zefil">Zefil (fond clair)</option><option value="#/t/galeries-lafayette">Galeries Lafayette</option><option value="#/univers">Mon univers</option><option value="#/contact">Contact</option><option value="#/a-propos">À propos</option></select>
+<button id="cacher" class="on">Se cache au défilement</button></div>
+<div class="ecran-ext"><div class="ecran" id="ecran"><iframe id="site" title="Le portfolio derrière la barre"></iframe><div class="couche" id="couche"></div></div></div>
+<p class="aide-banc" id="aide"></p></div></div>
 
-<h2 class="essais-t">Les essais du 14 novembre : le papillon dans un rond qui dépasse</h2>
-<p class="intro">Cinq essais avant de toucher à la barre du site. Rien n'est encore appliqué au portfolio : on choisit ensemble d'abord.</p>
-<div class="demo" style="background-image:url(img/scenes/kithara.webp)"><div class="zone z18"><div class="b18 "><div class="cote g"><a href="#" class=on><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9v10.5h13V9"/><path d="M10 19.5v-5h4v5"/></svg><span>Accueil</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9.2 5 2.8-5 2.8z"/></svg><span>Mes réalisations</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2.5"/><path d="M6.5 5h11M9 2.5h6"/></svg><span>Collections</span></a></div><span class="rond"><img src="img/logo/papillons/A.webp" alt=""></span><div class="cote d"><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M18.5 16.5v4M16.5 18.5h4"/></svg><span>Mon univers</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.2-3.8 4.1-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/></svg><span>À propos</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5z"/></svg><span>Contact</span></a><a href="#" aria-label="Recherche" class="rd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m20 20-4.6-4.6"/></svg></a></div></div></div></div>
-<div class="legende"><b>Essai 1 : le papillon dans un vrai rond, pictogrammes en ligne fine</b>Le papillon est posé dans un rond de verre de 76 pixels, centré, qui dépasse la barre en haut et en bas (la barre fait 58 pixels). Le verre est simple : un flou, une seule lumière en haut, un contour très fin et régulier, sans dégradé de liseré. Dix pixels entre chaque pictogramme et son mot, dix-huit pixels de marge dans chaque bouton. Les pictogrammes sont en trait fin, comme ceux d'Apple.</div>
-
-<div class="demo" style="background-image:url(img/scenes/etrange-festival.webp)"><div class="zone z18"><div class="b18 "><div class="cote g"><a href="#" class=on><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.2 3.3a1.3 1.3 0 0 1 1.6 0l8 6.3c.5.4.2 1.2-.4 1.2H19v8.7a1.5 1.5 0 0 1-1.5 1.5H14.5v-5.5h-5V21H6.5A1.5 1.5 0 0 1 5 19.5v-8.7H3.6c-.6 0-.9-.8-.4-1.2z"/></svg><span>Accueil</span></a><a href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 4.5h13a2.5 2.5 0 0 1 2.5 2.5v10a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17V7a2.5 2.5 0 0 1 2.5-2.5zm4.6 4.2v6.6l5.6-3.3z"/></svg><span>Mes réalisations</span></a><a href="#"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3.5" y="8" width="17" height="12.5" rx="2.6"/><rect x="6" y="5" width="12" height="1.8" rx=".9" opacity=".7"/><rect x="8.5" y="2.3" width="7" height="1.6" rx=".8" opacity=".45"/></svg><span>Collections</span></a></div><span class="rond"><img src="img/logo/papillons/A.webp" alt=""></span><div class="cote d"><a href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 2.8c.6 4.4 2.4 6.2 6.8 6.8-4.4.6-6.2 2.4-6.8 6.8-.6-4.4-2.4-6.2-6.8-6.8 4.4-.6 6.2-2.4 6.8-6.8zM18.5 14.5c.3 2 1.1 2.8 3.1 3.1-2 .3-2.8 1.1-3.1 3.1-.3-2-1.1-2.8-3.1-3.1 2-.3 2.8-1.1 3.1-3.1z"/></svg><span>Mon univers</span></a><a href="#"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.3" r="4.3"/><path d="M3.8 20.2c1-4.3 4.2-6.6 8.2-6.6s7.2 2.3 8.2 6.6c.1.5-.3.8-.8.8H4.6c-.5 0-.9-.3-.8-.8z"/></svg><span>À propos</span></a><a href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5c4.9 0 8.8 3.3 8.8 7.4s-3.9 7.4-8.8 7.4c-1 0-1.9-.1-2.8-.4l-4.6 2.3 1.2-3.9C4.2 15 3.2 13 3.2 10.9c0-4.1 3.9-7.4 8.8-7.4z"/></svg><span>Contact</span></a><a href="#" aria-label="Recherche" class="rd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m20 20-4.6-4.6"/></svg></a></div></div></div></div>
-<div class="legende"><b>Essai 2 : le même rond, pictogrammes pleins</b>Même barre, mêmes espaces. Les pictogrammes sont pleins : plus lisibles de loin et sur une image chargée, plus proches des barres d'Instagram ou de Disney+.</div>
-
-<div class="demo" style="background-image:url(img/scenes/boz.webp)"><div class="zone z18"><div class="b18 "><div class="cote g"><a href="#" class=on><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".18" d="M4 10.4 11.1 4.3a1.4 1.4 0 0 1 1.8 0L20 10.4V19a1.7 1.7 0 0 1-1.7 1.7H5.7A1.7 1.7 0 0 1 4 19z"/><path d="M9.6 20.7v-5a1.1 1.1 0 0 1 1.1-1.1h2.6a1.1 1.1 0 0 1 1.1 1.1v5"/></svg><span>Accueil</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect fill="currentColor" fill-opacity=".18" x="3" y="4" width="18" height="16" rx="3.4"/><path d="M7.6 4v16M16.4 4v16M3 9.3h4.6M3 14.7h4.6M16.4 9.3H21M16.4 14.7H21"/></svg><span>Mes réalisations</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect fill="currentColor" fill-opacity=".18" x="7" y="7" width="13.5" height="13.5" rx="3.2"/><path d="M3.5 15.8V6.6a3.1 3.1 0 0 1 3.1-3.1h9.2"/></svg><span>Collections</span></a></div><span class="rond"><img src="img/logo/papillons/A.webp" alt=""></span><div class="cote d"><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".18" d="M10.2 3.4c.7 3.9 2.4 5.6 6.3 6.3-3.9.7-5.6 2.4-6.3 6.3-.7-3.9-2.4-5.6-6.3-6.3 3.9-.7 5.6-2.4 6.3-6.3z"/><path d="M17.9 14.6c.3 1.7 1.1 2.5 2.8 2.8-1.7.3-2.5 1.1-2.8 2.8-.3-1.7-1.1-2.5-2.8-2.8 1.7-.3 2.5-1.1 2.8-2.8z"/></svg><span>Mon univers</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle fill="currentColor" fill-opacity=".18" cx="12" cy="12" r="9.3"/><circle cx="12" cy="9.8" r="3.1"/><path d="M6.4 18.4a6.6 6.6 0 0 1 11.2 0"/></svg><span>À propos</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".18" d="M12 3.9c4.7 0 8.4 3.1 8.4 7.1s-3.7 7.1-8.4 7.1c-.9 0-1.8-.1-2.6-.3L4.9 19.9l1.1-3.7C4.5 14.9 3.6 13 3.6 11c0-4 3.7-7.1 8.4-7.1z"/></svg><span>Contact</span></a><a href="#" aria-label="Recherche" class="rd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.8"/><path d="m20 20-3.9-3.9"/></svg></a></div></div></div></div>
-<div class="legende"><b>Essai 3 : le même rond, pictogrammes en deux tons</b>Les pictogrammes de la version 17 (un trait et un remplissage léger), avec le nouveau rond et les nouveaux espaces. Pour comparer à la barre d'aujourd'hui, plus bas.</div>
-
-<div class="demo" style="background-image:url(img/scenes/zefil.webp)"><div class="zone z18"><div class="b18 clair"><div class="cote g"><a href="#" class=on><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9v10.5h13V9"/><path d="M10 19.5v-5h4v5"/></svg><span>Accueil</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9.2 5 2.8-5 2.8z"/></svg><span>Mes réalisations</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2.5"/><path d="M6.5 5h11M9 2.5h6"/></svg><span>Collections</span></a></div><span class="rond"><img src="img/logo/papillons/A.webp" alt=""></span><div class="cote d"><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M18.5 16.5v4M16.5 18.5h4"/></svg><span>Mon univers</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.2-3.8 4.1-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/></svg><span>À propos</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5z"/></svg><span>Contact</span></a><a href="#" aria-label="Recherche" class="rd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m20 20-4.6-4.6"/></svg></a></div></div></div></div>
-<div class="legende"><b>Essai 4 : sur une page claire</b>La barre de l'essai 1 sur un fond clair : verre laiteux, texte bleu nuit, le rond garde son verre et son ombre douce.</div>
-
-<div class="demo" style="background-image:url(img/scenes/kithara.webp)"><div class="zone z18"><div class="b18 v12"><div class="cote g"><a href="#" class=on><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9v10.5h13V9"/><path d="M10 19.5v-5h4v5"/></svg><span>Accueil</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9.2 5 2.8-5 2.8z"/></svg><span>Mes réalisations</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2.5"/><path d="M6.5 5h11M9 2.5h6"/></svg><span>Collections</span></a></div><span class="rond"><img src="img/logo/papillons/p3-06.webp" alt=""></span><div class="cote d"><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M18.5 16.5v4M16.5 18.5h4"/></svg><span>Mon univers</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.2-3.8 4.1-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/></svg><span>À propos</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5z"/></svg><span>Contact</span></a><a href="#" aria-label="Recherche" class="rd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m20 20-4.6-4.6"/></svg></a></div></div></div></div>
-<div class="legende"><b>Essai 5 : le verre de la version 12</b>Le verre plus sombre et plus dense de la version 12 (que vous préférez), avec le rond qui dépasse et les pictogrammes en ligne fine.</div>
-
-<div class="demo" style="background-image:url(img/scenes/kithara.webp)"><div class="zone"><div class="b17 verre"><i class="lis"></i><div class="cote"><a href="#" class=on><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".16" d="M4 10.4 11.1 4.3a1.4 1.4 0 0 1 1.8 0L20 10.4V19a1.7 1.7 0 0 1-1.7 1.7H5.7A1.7 1.7 0 0 1 4 19z"/><path d="M9.6 20.7v-5a1.1 1.1 0 0 1 1.1-1.1h2.6a1.1 1.1 0 0 1 1.1 1.1v5"/></svg><span>Accueil</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect fill="currentColor" fill-opacity=".16" x="3" y="4" width="18" height="16" rx="3.4"/><path d="M7.6 4v16M16.4 4v16M3 9.3h4.6M3 14.7h4.6M16.4 9.3H21M16.4 14.7H21"/></svg><span>Mes réalisations</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect fill="currentColor" fill-opacity=".16" x="7" y="7" width="13.5" height="13.5" rx="3.2"/><path d="M3.5 15.8V6.6a3.1 3.1 0 0 1 3.1-3.1h9.2"/></svg><span>Collections</span></a></div><span class="anneau"><img src="img/logo/papillons/A.webp" alt=""></span><div class="cote"><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".16" d="M10.2 3.4c.7 3.9 2.4 5.6 6.3 6.3-3.9.7-5.6 2.4-6.3 6.3-.7-3.9-2.4-5.6-6.3-6.3 3.9-.7 5.6-2.4 6.3-6.3z"/><path d="M17.9 14.6c.3 1.7 1.1 2.5 2.8 2.8-1.7.3-2.5 1.1-2.8 2.8-.3-1.7-1.1-2.5-2.8-2.8 1.7-.3 2.5-1.1 2.8-2.8z"/></svg><span>Mon univers</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle fill="currentColor" fill-opacity=".16" cx="12" cy="12" r="9.3"/><circle cx="12" cy="9.8" r="3.1"/><path d="M6.4 18.4a6.6 6.6 0 0 1 11.2 0"/></svg><span>À propos</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".16" d="M12 3.9c4.7 0 8.4 3.1 8.4 7.1s-3.7 7.1-8.4 7.1c-.9 0-1.8-.1-2.6-.3L4.9 19.9l1.1-3.7C4.5 14.9 3.6 13 3.6 11c0-4 3.7-7.1 8.4-7.1z"/></svg><span>Contact</span></a><a href="#" aria-label="Recherche" class="rd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.8"/><path d="m20 20-3.9-3.9"/></svg></a></div></div></div></div>
-<div class="legende"><b>La barre de la version 17 (celle du site aujourd'hui)</b>Le papillon au centre exact, dans un fin anneau de verre. Les rubriques sont réparties à gauche et à droite selon leur largeur réelle, pour que les deux côtés pèsent pareil. Un verre liquide flouté, et un liseré régulier qui accroche la lumière en haut à gauche et en bas à droite. Des pictogrammes redessinés de la même famille, traits ronds et léger remplissage.</div>
-
-<div class="demo" style="background-image:url(img/scenes/zefil.webp)"><div class="zone"><div class="b17 verre clair"><i class="lis"></i><div class="cote"><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".16" d="M4 10.4 11.1 4.3a1.4 1.4 0 0 1 1.8 0L20 10.4V19a1.7 1.7 0 0 1-1.7 1.7H5.7A1.7 1.7 0 0 1 4 19z"/><path d="M9.6 20.7v-5a1.1 1.1 0 0 1 1.1-1.1h2.6a1.1 1.1 0 0 1 1.1 1.1v5"/></svg><span>Accueil</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect fill="currentColor" fill-opacity=".16" x="3" y="4" width="18" height="16" rx="3.4"/><path d="M7.6 4v16M16.4 4v16M3 9.3h4.6M3 14.7h4.6M16.4 9.3H21M16.4 14.7H21"/></svg><span>Mes réalisations</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect fill="currentColor" fill-opacity=".16" x="7" y="7" width="13.5" height="13.5" rx="3.2"/><path d="M3.5 15.8V6.6a3.1 3.1 0 0 1 3.1-3.1h9.2"/></svg><span>Collections</span></a></div><span class="anneau"><img src="img/logo/papillons/A.webp" alt=""></span><div class="cote"><a href="#" class=on><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".16" d="M10.2 3.4c.7 3.9 2.4 5.6 6.3 6.3-3.9.7-5.6 2.4-6.3 6.3-.7-3.9-2.4-5.6-6.3-6.3 3.9-.7 5.6-2.4 6.3-6.3z"/><path d="M17.9 14.6c.3 1.7 1.1 2.5 2.8 2.8-1.7.3-2.5 1.1-2.8 2.8-.3-1.7-1.1-2.5-2.8-2.8 1.7-.3 2.5-1.1 2.8-2.8z"/></svg><span>Mon univers</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle fill="currentColor" fill-opacity=".16" cx="12" cy="12" r="9.3"/><circle cx="12" cy="9.8" r="3.1"/><path d="M6.4 18.4a6.6 6.6 0 0 1 11.2 0"/></svg><span>À propos</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".16" d="M12 3.9c4.7 0 8.4 3.1 8.4 7.1s-3.7 7.1-8.4 7.1c-.9 0-1.8-.1-2.6-.3L4.9 19.9l1.1-3.7C4.5 14.9 3.6 13 3.6 11c0-4 3.7-7.1 8.4-7.1z"/></svg><span>Contact</span></a><a href="#" aria-label="Recherche" class="rd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.8"/><path d="m20 20-3.9-3.9"/></svg></a></div></div></div></div>
-<div class="legende"><b>La même barre sur une page claire</b>Sur un fond clair (Zefil, les pages légales), le verre devient laiteux, le texte passe en bleu nuit et le liseré se fonce pour rester visible.</div>
-
-<div class="demo" style="background-image:url(img/scenes/etrange-festival.webp)"><div class="zone"><div class="b17 verre or"><i class="lis"></i><div class="cote"><a href="#" class=on><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".16" d="M4 10.4 11.1 4.3a1.4 1.4 0 0 1 1.8 0L20 10.4V19a1.7 1.7 0 0 1-1.7 1.7H5.7A1.7 1.7 0 0 1 4 19z"/><path d="M9.6 20.7v-5a1.1 1.1 0 0 1 1.1-1.1h2.6a1.1 1.1 0 0 1 1.1 1.1v5"/></svg><span>Accueil</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect fill="currentColor" fill-opacity=".16" x="3" y="4" width="18" height="16" rx="3.4"/><path d="M7.6 4v16M16.4 4v16M3 9.3h4.6M3 14.7h4.6M16.4 9.3H21M16.4 14.7H21"/></svg><span>Mes réalisations</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect fill="currentColor" fill-opacity=".16" x="7" y="7" width="13.5" height="13.5" rx="3.2"/><path d="M3.5 15.8V6.6a3.1 3.1 0 0 1 3.1-3.1h9.2"/></svg><span>Collections</span></a></div><span class="anneau"><img src="img/logo/papillons/g-or.webp" alt=""></span><div class="cote"><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".16" d="M10.2 3.4c.7 3.9 2.4 5.6 6.3 6.3-3.9.7-5.6 2.4-6.3 6.3-.7-3.9-2.4-5.6-6.3-6.3 3.9-.7 5.6-2.4 6.3-6.3z"/><path d="M17.9 14.6c.3 1.7 1.1 2.5 2.8 2.8-1.7.3-2.5 1.1-2.8 2.8-.3-1.7-1.1-2.5-2.8-2.8 1.7-.3 2.5-1.1 2.8-2.8z"/></svg><span>Mon univers</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle fill="currentColor" fill-opacity=".16" cx="12" cy="12" r="9.3"/><circle cx="12" cy="9.8" r="3.1"/><path d="M6.4 18.4a6.6 6.6 0 0 1 11.2 0"/></svg><span>À propos</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".16" d="M12 3.9c4.7 0 8.4 3.1 8.4 7.1s-3.7 7.1-8.4 7.1c-.9 0-1.8-.1-2.6-.3L4.9 19.9l1.1-3.7C4.5 14.9 3.6 13 3.6 11c0-4 3.7-7.1 8.4-7.1z"/></svg><span>Contact</span></a><a href="#" aria-label="Recherche" class="rd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.8"/><path d="m20 20-3.9-3.9"/></svg></a></div></div></div></div>
-<div class="legende"><b>La variante au liseré doré</b>Le même dessin, avec un liseré et un anneau dorés et le papillon en or : une idée pour les pages des récompenses ou pour Majesty Records.</div>
-
-<div class="demo" style="background-image:url(img/scenes/boz.webp)"><div class="zone"><div class="b17 verre icones"><i class="lis"></i><div class="cote"><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".16" d="M4 10.4 11.1 4.3a1.4 1.4 0 0 1 1.8 0L20 10.4V19a1.7 1.7 0 0 1-1.7 1.7H5.7A1.7 1.7 0 0 1 4 19z"/><path d="M9.6 20.7v-5a1.1 1.1 0 0 1 1.1-1.1h2.6a1.1 1.1 0 0 1 1.1 1.1v5"/></svg></a><a href="#" class=on><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect fill="currentColor" fill-opacity=".16" x="3" y="4" width="18" height="16" rx="3.4"/><path d="M7.6 4v16M16.4 4v16M3 9.3h4.6M3 14.7h4.6M16.4 9.3H21M16.4 14.7H21"/></svg></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect fill="currentColor" fill-opacity=".16" x="7" y="7" width="13.5" height="13.5" rx="3.2"/><path d="M3.5 15.8V6.6a3.1 3.1 0 0 1 3.1-3.1h9.2"/></svg></a></div><span class="anneau"><img src="img/logo/papillons/p3-02.webp" alt=""></span><div class="cote"><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".16" d="M10.2 3.4c.7 3.9 2.4 5.6 6.3 6.3-3.9.7-5.6 2.4-6.3 6.3-.7-3.9-2.4-5.6-6.3-6.3 3.9-.7 5.6-2.4 6.3-6.3z"/><path d="M17.9 14.6c.3 1.7 1.1 2.5 2.8 2.8-1.7.3-2.5 1.1-2.8 2.8-.3-1.7-1.1-2.5-2.8-2.8 1.7-.3 2.5-1.1 2.8-2.8z"/></svg></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle fill="currentColor" fill-opacity=".16" cx="12" cy="12" r="9.3"/><circle cx="12" cy="9.8" r="3.1"/><path d="M6.4 18.4a6.6 6.6 0 0 1 11.2 0"/></svg></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".16" d="M12 3.9c4.7 0 8.4 3.1 8.4 7.1s-3.7 7.1-8.4 7.1c-.9 0-1.8-.1-2.6-.3L4.9 19.9l1.1-3.7C4.5 14.9 3.6 13 3.6 11c0-4 3.7-7.1 8.4-7.1z"/></svg></a><a href="#" aria-label="Recherche" class="rd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.8"/><path d="m20 20-3.9-3.9"/></svg></a></div></div></div></div>
-<div class="legende"><b>La variante en pictogrammes seuls</b>Seulement les symboles, sans les mots, pour les écrans moyens (iPad tenu droit). Le papillon multicolore sombre de Mon univers au centre.</div>
-
-<div class="demo" style="background-image:url(img/scenes/kithara.webp)"><div class="zone"><div class="b n1 defile"><img class="pap" src="img/logo/papillons/A.webp" alt=""><span class="nom">Guilhem Mesnier</span><a class="on" href="#">Accueil</a><a href="#">Mes travaux</a><a href="#">Collections</a><a href="#">Playlists</a><a href="#">Mon univers</a><span class="esp"></span><a href="#" aria-label="Recherche"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a></div></div></div>
-<div class="legende"><b>1. Le rectangle arrondi de Disney+</b>Un rectangle aux coins arrondis plutôt qu'une pilule, sombre et posé sur l'image, le papillon en haut à gauche, Collections et Playlists séparées dans le menu.</div>
-
-<div class="demo" style="background-image:url(img/scenes/a-ton-rythme-affiches-vif.webp)"><div class="zone"><div class="b n2 defile"><img class="pap" src="img/logo/papillons/A.webp" alt=""><span class="nom">Guilhem Mesnier</span><a class="on" href="#">Accueil</a><a href="#">Mes travaux</a><a href="#">Collections et playlists</a><a href="#">Mon univers</a><a href="#">À propos</a><a href="#">Contact</a></div></div></div>
-<div class="legende"><b>2. Le verre liquide d'Apple, clair et lisible</b>Un verre qui laisse passer les couleurs, avec un reflet en haut et une ombre douce, mais un texte toujours lisible grâce à une petite ombre portée. Pas bleuté, pas trop uni.</div>
-
-<div class="demo" style="background-image:url(img/scenes/etrange-festival.webp)"><div class="zone"><div class="b n3"><div class="g defile"><a href="#">Accueil</a><a href="#">Mes travaux</a><a href="#">Collections</a></div><img class="pap" src="img/logo/papillons/A.webp" alt="Papillon"><div class="d defile"><a href="#">Mon univers</a><a href="#">À propos</a><a href="#">Contact</a></div></div></div></div>
-<div class="legende"><b>3. Le papillon au centre</b>Le logo au milieu de la barre, les rubriques réparties de chaque côté, comme sur le site d'une maison de mode.</div>
-
-<div class="demo" style="background-image:url(img/scenes/zefil.webp);padding:18px 0"><div class="zone"><div class="tel-cadre"><div class="ecran"><img src="img/scenes/kithara.webp" alt=""><img src="img/scenes/boz.webp" alt=""><img src="img/scenes/zefil.webp" alt=""></div>
-<nav class="n4" id="n4"><span class="lentille"></span>
-<a href="#"><svg class="ico" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Accueil</a>
-<a href="#"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9h16M9 4v16"/></svg>Travaux</a>
-<a href="#"><svg class="ico" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>Collections</a>
-<a href="#"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg>Univers</a>
-<a href="#"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Moi</a></nav></div></div></div>
-<div class="legende"><b>4. La capsule du bas, comme Instagram ou WhatsApp</b>Sur téléphone, une capsule de verre flottante en bas de l'écran, à portée de pouce. Une lentille glisse sous l'onglet touché. Le contenu défile derrière le verre (on peut faire défiler l'écran).</div>
-
-<div class="demo" style="background-image:url(img/scenes/boz.webp)"><div class="zone"><div class="boite" id="boite"><div class="b n5" id="n5"><img class="pap" src="img/logo/papillons/A.webp" alt=""><span class="nom">Guilhem Mesnier</span><a href="#">Accueil</a><a href="#">Mes travaux</a><a href="#">Collections</a><a href="#">Mon univers</a></div><div class="contenu"></div></div></div></div>
-<div class="legende"><b>5. La barre qui se cache quand on descend</b>Faites défiler le cadre : la barre disparaît vers le haut quand on descend, et revient dès qu'on remonte un tout petit peu. Sur l'accueil, elle reste visible.</div>
-
-<div class="demo" style="background-image:url(img/scenes/galeries-lafayette.webp)"><div class="zone"><div class="b n6 defile" id="n6"><a class="on" href="#">Collections</a><a href="#">Playlists</a><a href="#">Top 10</a><a href="#">Marques</a><a href="#">Sites personnels</a></div></div></div>
-<div class="legende"><b>6. Les onglets d'une plateforme</b>Un simple trait blanc sous l'onglet choisi, comme les rubriques d'une plateforme de streaming. Idéal sous la grande barre, pour passer des collections aux playlists.</div>
-
-<div class="demo" style="background-image:url(img/scenes/livret-accueil.webp)"><div class="zone"><div class="n7wrap"><nav class="n7"><img class="pap" src="img/logo/papillons/A.webp" alt="">
-<a href="#"><svg class="ico" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span>Accueil</span></a>
-<a href="#"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Recherche</span></a>
-<a href="#"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9h16M9 4v16"/></svg><span>Mes travaux</span></a>
-<a href="#"><svg class="ico" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span>Collections</span></a>
-<a href="#"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg><span>Mon univers</span></a></nav></div></div></div>
-<div class="legende"><b>7. Le rail sur le côté</b>Une colonne d'icônes à gauche, comme Disney+ sur ordinateur. Au passage de la souris, elle s'élargit et montre le nom de chaque rubrique.</div>
-
-<div class="demo" style="background-image:url(img/scenes/odette-du-puigaudeau.webp)"><div class="zone"><div class="b n8"><img class="pap" src="img/logo/papillons/A.webp" alt="Menu"><span class="nom" style="margin:0 6px">Guilhem Mesnier</span><span class="menu"><a href="#">Accueil</a><a href="#">Mes travaux</a><a href="#">Collections</a><a href="#">Mon univers</a><a href="#">Contact</a></span></div></div></div>
-<div class="legende"><b>8. La pastille qui s'ouvre</b>Au repos, une petite pastille noire avec le papillon et le nom. Au passage de la souris, elle s'étire et dévoile le menu, comme l'île dynamique de l'iPhone.</div>
-
-<div class="demo" style="background-image:url(img/scenes/electric-jazzy-album.webp)"><div class="zone"><div class="b n9 defile"><span class="nom">Guilhem Mesnier</span><a href="#">Travaux</a><a href="#">Collections</a><a href="#">Univers</a><a href="#">À propos</a><a href="#">Contact</a></div></div></div>
-<div class="legende"><b>9. L'éditoriale</b>Du texte seul, en lettres de magazine, entre deux filets fins. Pas de verre, pas d'icône : la barre d'un journal de mode.</div>
-
-<div class="demo" style="background-image:url(img/scenes/skye-events.webp)"><div class="zone"><div class="b n10 defile"><img class="pap" src="img/logo/papillons/A.webp" alt=""><span class="nom">Guilhem Mesnier</span><a class="on" href="#">Accueil</a><a href="#">Mes travaux</a><a href="#">Collections et playlists</a><a href="#">Mon univers</a><a href="#">Contact</a></div></div></div>
-<div class="legende"><b>10. Le bleu nuit à grande ombre</b>Un dégradé bleu nuit et une ombre portée profonde, comme celle de la page de la Nuit des musées : la barre semble flotter au-dessus de l'image.</div>
-
-<div class="demo" style="background-image:url(img/scenes/baraka-jeux.webp)"><div class="zone"><div class="b n11"><div class="h"><img class="pap" src="img/logo/papillons/A.webp" alt=""><span class="nom">Guilhem Mesnier</span><span class="esp"></span><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><div class="p defile" id="n11"><a class="on" href="#">Accueil</a><a href="#">Travaux</a><a href="#">Collections</a><a href="#">Playlists</a><a href="#">Univers</a><a href="#">Contact</a></div></div></div></div>
-<div class="legende"><b>11. Deux étages</b>Le nom et la recherche en haut, les rubriques en pastilles en dessous. Pratique sur téléphone : tout tient sans rien cacher, les pastilles défilent du doigt.</div>
-
-<div class="demo" style="background-image:url(img/scenes/a-ton-rythme.webp)"><div class="zone"><div class="b n12"><img class="pap" src="img/logo/papillons/A.webp" alt=""><a href="#">Accueil</a><span class="champ"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Un travail, une marque, un logiciel…</span><a href="#">Collections</a><a href="#">Mon univers</a></div></div></div>
-<div class="legende"><b>12. La recherche au centre</b>Le champ de recherche prend toute la place du milieu, comme sur les plateformes : on tape « affiche », « Kithara » ou « InDesign » et les travaux apparaissent.</div>
-</section>
-
-<section id="versions"><h2>🗂️ Les barres des versions mises en ligne</h2>
-<p class="intro">Capturées telles qu'elles étaient : sur ordinateur, puis sur téléphone en haut et en bas de l'écran.</p>
-<div id="liste"></div></section>
-
-<section id="v1"><h2>🎨 Les sept styles de la version 1</h2>
-<p class="intro">La première version proposait sept pages d'accueil différentes, chacune avec sa propre barre.</p>
-<div class="v1g" id="v1g"></div></section>
+<h2 id="galerie">🗂️ Toutes les barres</h2>
+<p class="chapeau" style="margin:0">Chaque cadre charge le vrai site quand on arrive dessus. On peut le faire défiler à la molette ou au doigt, comme une vraie page.</p>
+<div class="galerie" id="galerie-liste"></div>
 </main>
 <script>
-const V=[[19,"Version anglaise avec le drapeau, les six sites en liens, la rangée Prochainement retirée"],[18,"Le rond du partage, les cartes de chapitres égales, « Fait avec » au-dessus"],[17,"Barre refaite et Mon univers en tuiles"],[16,"Trois mondes, fiche d'identité, ailes de papillon"],[15,"Sites web, collection création web et page des barres"],[14,"Écrins, lecteur plein écran et toutes les tailles d'écran"],[13,"Logos plus grands, couleurs vives, carrousel recalé"],[12,"Infography séparé, plus de diapositives, référencement"],[11,"Deux mondes, À propos et Contact refaits"],[10,"Mobile en affiches et verre liquide"],[9,"Barre de la V6 et fonds pleine page"],[8,"Barre, collections et parcours"],[7,"Un seul lecteur de diaporamas"],[6,"Fonds en images et pages sans trous"],[5,"Papillons et ciel étoilé"],[4,"Pages habillées et playlists"],[3,"Accueil façon Disney+"],[2,"Page unique"],[1,"Six directions artistiques"]];
-document.getElementById("liste").innerHTML=V.map(([n,t])=>`<article class="version"><h3>Version ${n}</h3><p>${t}</p><figure><img class="cap" src="img/barres/v${n}-o.webp" alt="Barre de la version ${n} sur ordinateur" loading="lazy"><figcaption>Sur ordinateur</figcaption></figure><div class="tel"><figure><img class="cap" src="img/barres/v${n}-th.webp" alt="Barre du haut, version ${n}, téléphone" loading="lazy"><figcaption>Sur téléphone, en haut</figcaption></figure><figure><img class="cap" src="img/barres/v${n}-tb.webp" alt="Barre du bas, version ${n}, téléphone" loading="lazy"><figcaption>Sur téléphone, en bas</figcaption></figure></div></article>`).join("");
-const S=[["accueil","Accueil"],["disney","Disney+"],["cinema","Cinéma"],["editorial","Éditorial"],["suisse","Suisse"],["bento","Bento"],["univers","Univers"]];
-document.getElementById("v1g").innerHTML=S.map(([k,t])=>`<article class="version"><h3>${t}</h3><figure><img class="cap" src="img/barres/v1-${k}-o.webp" alt="Barre ${t}" loading="lazy"><figcaption>Sur ordinateur</figcaption></figure><div class="tel"><figure><img class="cap" src="img/barres/v1-${k}-th.webp" alt="" loading="lazy"><figcaption>Téléphone, haut</figcaption></figure><figure><img class="cap" src="img/barres/v1-${k}-tb.webp" alt="" loading="lazy"><figcaption>Téléphone, bas</figcaption></figure></div></article>`).join("");
-// Liens de démonstration : pas de navigation, seulement l'onglet actif qui change
-document.querySelectorAll("#nouvelles a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const p=a.parentElement;p.querySelectorAll("a").forEach(x=>x.classList.remove("on"));a.classList.add("on")}));
-// Lentille de la capsule basse
-const n4=document.getElementById("n4");n4.querySelectorAll("a").forEach((a,i)=>a.addEventListener("click",()=>n4.querySelector(".lentille").style.transform=`translateX(${i*100}%)`));
-// Barre qui se cache
-const bo=document.getElementById("boite"),n5=document.getElementById("n5");let y0=0;bo.addEventListener("scroll",()=>{const y=bo.scrollTop;n5.classList.toggle("cache",y>y0&&y>40);y0=y},{passive:true});
-</script></body></html>
+const IM_SITE={};
+/* Les pictogrammes : quatre familles différentes pour les mêmes six destinations */
+const D=["Accueil","Mes réalisations","Collections","Mon univers","À propos","Contact"];
+const P={
+ plein:[
+  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.1 2.9 11.2h2.4v8.4c0 .8.6 1.4 1.4 1.4h3.5v-5.6c0-.4.3-.7.7-.7h2.2c.4 0 .7.3.7.7V21h3.5c.8 0 1.4-.6 1.4-1.4v-8.4h2.4z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M6 4.6h12a3.4 3.4 0 0 1 3.4 3.4v8a3.4 3.4 0 0 1-3.4 3.4H6A3.4 3.4 0 0 1 2.6 16V8A3.4 3.4 0 0 1 6 4.6zm4 3.9v7l5.8-3.5z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.3 10.2h17.4v8.6a2.2 2.2 0 0 1-2.2 2.2H5.5a2.2 2.2 0 0 1-2.2-2.2z"/><path d="m3 9 16.6-4.5-.7-2.6c-.2-.6-.8-1-1.4-.8L3.6 4.9c-.6.2-1 .8-.8 1.4z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 4.2c.8 4.3 2.6 6.1 6.9 6.9-4.3.8-6.1 2.6-6.9 6.9-.8-4.3-2.6-6.1-6.9-6.9 4.3-.8 6.1-2.6 6.9-6.9z"/><path d="M18 2.6c.4 1.9 1.2 2.7 3.1 3.1-1.9.4-2.7 1.2-3.1 3.1-.4-1.9-1.2-2.7-3.1-3.1 1.9-.4 2.7-1.2 3.1-3.1z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.9" r="4.2"/><path d="M4.2 20.6c0-4.1 3.5-6.8 7.8-6.8s7.8 2.7 7.8 6.8z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.4c5.1 0 9.1 3.4 9.1 7.7s-4 7.7-9.1 7.7c-1 0-2-.1-2.9-.4l-4.8 2.3 1.3-4.1C4.2 15 2.9 13.2 2.9 11.1c0-4.3 4-7.7 9.1-7.7z"/></svg>'],
+ trait:[
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M6 6h12M8 3h8"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.5 3.5 5.3 3.5 8.5s-1.2 6-3.5 8.5c-2.3-2.5-3.5-5.3-3.5-8.5s1.2-6 3.5-8.5z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>'],
+ symboles:[
+  '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 21 12 12 21 3 12z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.4 6.8 7.1.3-5.6 4.4 2 6.9L12 16.9 6.1 20.9l2-6.9-5.6-4.4 7.1-.3z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4 20 19H4z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>'],
+ duo:[
+  '<svg viewBox="0 0 24 24"><path d="M12 3.1 2.9 11.2h2.4v8.4c0 .8.6 1.4 1.4 1.4h10.6c.8 0 1.4-.6 1.4-1.4v-8.4h2.4z" fill="currentColor" opacity=".35"/><path d="M10 21v-5.5c0-.4.3-.7.7-.7h2.6c.4 0 .7.3.7.7V21" fill="currentColor"/></svg>',
+  '<svg viewBox="0 0 24 24"><rect x="2.6" y="4.6" width="18.8" height="14.8" rx="3.4" fill="currentColor" opacity=".35"/><path d="M10 8.5v7l5.8-3.5z" fill="currentColor"/></svg>',
+  '<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2.4" fill="currentColor"/><path d="M5.5 6h13M8 3h8" stroke="currentColor" stroke-width="2" opacity=".45" stroke-linecap="round"/></svg>',
+  '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" opacity=".3"/><path d="M12 6.5c.6 3.2 1.9 4.5 5.1 5.1-3.2.6-4.5 1.9-5.1 5.1-.6-3.2-1.9-4.5-5.1-5.1 3.2-.6 4.5-1.9 5.1-5.1z" fill="currentColor"/></svg>',
+  '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4" fill="currentColor" opacity=".3"/><circle cx="12" cy="9.6" r="3.4" fill="currentColor"/><path d="M6.4 18.2c1-2.6 3.1-3.8 5.6-3.8s4.6 1.2 5.6 3.8" fill="currentColor"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M12 3.4c5.1 0 9.1 3.4 9.1 7.7s-4 7.7-9.1 7.7c-1 0-2-.1-2.9-.4l-4.8 2.3 1.3-4.1C4.2 15 2.9 13.2 2.9 11.1c0-4.3 4-7.7 9.1-7.7z" fill="currentColor" opacity=".35"/><circle cx="8" cy="11" r="1.3" fill="currentColor"/><circle cx="12" cy="11" r="1.3" fill="currentColor"/><circle cx="16" cy="11" r="1.3" fill="currentColor"/></svg>']
+};
+const LOUPE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+const PAPS={A:"img/logo/papillons/A.webp",ciel:"img/logo/papillons/b-ciel-or.webp",bleu:"img/logo/papillons/b-bleu-or.webp",arc:"img/logo/papillons/b-arc-en-ciel.webp",or:"img/logo/papillons/g-or.webp"};
+/* Chaque barre : nom, explication, forme, verre, pictogrammes, logo, actif, options */
+const BARRES=[
+ ["Version 19, la barre du site final","Pour comparer : capsule de verre clair, papillon au centre, pictogrammes pleins.","capsule","clair","plein","A","",""],
+ ["Verre fumé","La même capsule, plus sombre : le texte reste lisible sur les fonds très clairs (Zefil).","capsule","fume","plein","A","",""],
+ ["Sarcelle","Le verre prend la couleur du logo, l'onglet actif en sarcelle pleine.","capsule","sarcelle","trait","ciel","a-sarcelle",""],
+ ["Or","Un liseré doré, l'onglet actif en or comme les boutons dorés du site.","capsule","or","trait","or","a-or",""],
+ ["Givre","Un verre très blanc et très flou, texte foncé, façon réglages d'Apple.","capsule","givre","trait","bleu","",""],
+ ["Presque invisible","Un simple contour : le site passe à travers, le texte garde une ombre.","capsule","transparent","plein","A","a-souligne",""],
+ ["Nuit pleine","Aucune transparence : le plus lisible partout, le moins aérien.","capsule","nuit","plein","A","",""],
+ ["Nacre","Un contour irisé, comme le papillon multicolore des débuts.","capsule","nacre","duo","arc","",""],
+ ["Trois îles","Le menu coupé en trois bulles : les liens, le papillon seul, la recherche.","ile","ile","plein","A","",""],
+ ["Rectangle arrondi","Des coins de 16 px au lieu de la capsule, plus proche de Disney+.","rect","fume","trait","A","",""],
+ ["Onglets","Un rectangle à onglets, l'onglet actif en blanc plein.","onglets","clair","plein","A","",""],
+ ["Ligne fine","Pas de fond : un trait fin sous le menu, l'onglet actif souligné.","ligne","","trait","A","",""],
+ ["Coins coupés","Une capsule aux bouts en pointe, plus graphique.","coupe","sarcelle","symboles","ciel","",""],
+ ["Symboles","Des symboles simples (rond, losange, carrés, étoile, triangle, flèche) à la place des pictogrammes.","capsule","clair","symboles","A","a-point",""],
+ ["Deux tons","Des pictogrammes en deux tons, plus doux.","capsule","fume","duo","A","",""],
+ ["Pictogrammes seuls","Seulement les pictogrammes, le nom apparaît au survol.","capsule","clair","plein","A","","sans-lib"],
+ ["Pastille compacte","Une petite capsule sans texte, collée en haut au centre.","pastille","fume","duo","bleu","",""],
+ ["À gauche","La barre posée à gauche, comme beaucoup de plateformes de streaming.","capsule","fume","trait","A","a-souligne","gauche"],
+ ["Deux étages","Le papillon et la recherche en haut, le menu en dessous.","etages","clair","plein","A","",""],
+ ["Dock en bas","La barre en bas de l'écran, comme une application de téléphone.","dock","clair","plein","A","",""],
+ ["Dock or","Le dock en bas avec le liseré doré et des pictogrammes en deux tons.","dock","or","duo","or","a-or",""],
+ ["Rail latéral","Une colonne de pictogrammes à gauche, le papillon au milieu.","rail","fume","trait","A","",""],
+ ["Rail sarcelle","Le rail en verre sarcelle, pictogrammes pleins.","rail","sarcelle","plein","ciel","a-sarcelle",""],
+ ["Givre et symboles","Le verre blanc avec les symboles simples, très clair.","capsule","givre","symboles","bleu","a-souligne",""],
+ ["Nacre et deux tons","Le contour irisé et les pictogrammes doux.","rect","nacre","duo","arc","a-point",""],
+ ["Or en ligne","La ligne fine, en or.","ligne","","duo","or","",""],
+ ["Îles sarcelle","Les trois îles, onglet actif sarcelle.","ile","ile","trait","ciel","a-sarcelle",""],
+ ["Onglets fumés","Les onglets sur verre fumé, pictogrammes en trait.","onglets","fume","trait","A","",""],
+ ["Pastille or","La petite capsule, en or.","pastille","or","plein","or","a-or",""],
+ ["Dock givre","Le dock en verre blanc, texte foncé.","dock","givre","trait","bleu","",""]
+];
+const SITE=(location.protocol==="file:"||/%F0%9F|🦋/.test(location.href))?"🏰 Portfolio Guilhem Mesnier, version 20.html":"derniere.html";
+function barre(b,i){
+ const [nom,expl,forme,verre,ico,pap,actif,opt]=b;
+ const liens=D.map((d,k)=>`<a href="#" class="${k===0?"on":""}" title="${d}">${P[ico][k]}<span class="lib">${d}</span></a>`);
+ const logo=`<span class="pap"><img src="${PAPS[pap]}" alt=""></span>`,loupe=`<span class="loupe">${LOUPE}</span>`;
+ const cls=`bb f-${forme} ${verre?"v-"+verre:""} ${actif} ${opt==="sans-lib"?"sans-lib":""} ${opt==="gauche"?"f-gauche":""}`;
+ if(forme==="ile")return `<nav class="${cls}"><span class="grp">${liens.slice(0,3).join("")}</span><span class="grp">${logo}</span><span class="grp">${liens.slice(3).join("")}${loupe}</span></nav>`;
+ if(forme==="etages")return `<nav class="${cls}"><span class="rang">${logo}${loupe}</span><span class="rang">${liens.join("")}</span></nav>`;
+ if(forme==="rail")return `<nav class="${cls}">${liens.slice(0,3).join("")}${logo}${liens.slice(3).join("")}${loupe}</nav>`;
+ if(forme==="dock")return `<nav class="${cls}">${liens.slice(0,3).join("")}${logo}${liens.slice(3).join("")}</nav>`;
+ return `<nav class="${cls}">${liens.slice(0,2).join("")}${logo}${liens.slice(2,5).join("")}${loupe}</nav>`;
+}
+/* Le vrai site dans le cadre : sa propre barre et son chargement sont masqués (quand le navigateur le permet), et sa barre suit le défilement */
+function brancher(fr,couche,cacher){
+ fr.addEventListener("load",()=>{let d;try{d=fr.contentDocument}catch(e){}if(!d)return;
+  const s=d.createElement("style");s.textContent="#barre,#mondes-tel,#menu,#chargement{display:none!important}";d.head.appendChild(s);
+  let y0=0;fr.contentWindow.addEventListener("scroll",()=>{const y=fr.contentWindow.scrollY,b=couche.querySelector(".bb");if(!b)return;
+   if(cacher()&&y>120&&y>y0+4)b.classList.add("cachee");else if(y<y0-4||y<=120)b.classList.remove("cachee");y0=y},{passive:true});
+  d.addEventListener("click",e=>{},true)});
+ couche.addEventListener("click",e=>{const a=e.target.closest(".bb a");if(!a)return;e.preventDefault();couche.querySelectorAll(".bb a").forEach(x=>x.classList.toggle("on",x===a))});
+}
+/* banc d'essai */
+let choix=0,cacher=true;const fr=document.getElementById("site"),couche=document.getElementById("couche"),ecran=document.getElementById("ecran");
+function dessinerBanc(){couche.innerHTML=barre(BARRES[choix],choix);document.querySelectorAll("#liste button").forEach((x,k)=>x.classList.toggle("on",k===choix));
+ document.getElementById("aide").textContent=BARRES[choix][0]+" : "+BARRES[choix][1]}
+document.getElementById("liste").innerHTML=BARRES.map((b,i)=>`<button type="button"><b>${i===0?'<span class="pastille">Final</span>':""}${b[0]}</b><small>${b[1]}</small></button>`).join("");
+document.querySelectorAll("#liste button").forEach((x,k)=>x.onclick=()=>{choix=k;dessinerBanc()});
+document.querySelectorAll("#outils [data-ecran]").forEach(x=>x.onclick=()=>{document.querySelectorAll("#outils [data-ecran]").forEach(y=>y.classList.toggle("on",y===x));ecran.className="ecran "+x.dataset.ecran});
+document.getElementById("page").onchange=e=>{fr.src=SITE+e.target.value};
+document.getElementById("cacher").onclick=e=>{cacher=!cacher;e.target.classList.toggle("on",cacher);if(!cacher)couche.querySelector(".bb")?.classList.remove("cachee")};
+brancher(fr,couche,()=>cacher);fr.src=SITE+"#/";dessinerBanc();
+/* galerie : chaque cadre charge le site seulement quand il arrive à l'écran */
+const G=document.getElementById("galerie-liste");
+G.innerHTML=BARRES.map((b,i)=>`<article class="carte"><div class="ecran"><iframe loading="lazy" data-src="${SITE}${["#/","#/t/kithara","#/t/zefil","#/univers","#/t/boz","#/a-propos"][i%6]}" title="Le portfolio derrière la barre ${i+1}"></iframe><div class="couche">${barre(b,i)}</div></div><div class="txt">${i===0?'<span class="pastille">Site final</span>':""}<b>${i+1}. ${b[0]}</b><p>${b[1]}</p><button type="button" data-i="${i}">Essayer dans le banc d'essai</button></div></article>`).join("");
+G.querySelectorAll(".carte").forEach(c=>brancher(c.querySelector("iframe"),c.querySelector(".couche"),()=>true));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const f=e.target;if(!f.src)f.src=f.dataset.src;io.unobserve(f)}}),{rootMargin:"300px"});
+G.querySelectorAll("iframe").forEach(f=>io.observe(f));
+G.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;choix=+b.dataset.i;dessinerBanc();document.getElementById("banc").scrollIntoView({behavior:"smooth"})});
+</script>
+</body></html>
